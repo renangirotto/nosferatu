@@ -34,6 +34,12 @@ export const iconItems = [
 	{ text: 'Contact', href: '#', icon: Mail },
 ];
 
+export const currentItems = [
+	{ text: 'Home', href: '/' },
+	{ text: 'Navbar', href: '/components/navbar/' },
+	{ text: 'Button', href: '/components/button/' },
+];
+
 A navigation bar made of five components. `Navbar` is the wrapper and places the others through named slots. It is `80px` tall and sticks to the top of the page. Below `856px` of navbar width, the desktop links give way to a burger that opens the menu as a native popover, below the bar. The same button closes it, with no JavaScript.
 
 Every component is built for both light and dark color schemes. Switch the site's theme to see this one in each:
@@ -182,6 +188,26 @@ type NavItem = {
 };
 ```
 
+An item is current when its `href` is an internal absolute path with the same path as the page, exactly. A trailing slash, a query string and a fragment are ignored, so `/articles` is current on `/articles` and `/articles/`, but not on `/articles/first`. Pass `current: true` to force an item or `current: false` to suppress the match.
+
+```astro title=".astro" frame="terminal"
+---
+import NavItemsDesktop from 'astro-nosferatu/components/NavItemsDesktop.astro';
+
+const currentItems = [
+	{ text: 'Home', href: '/' },
+	{ text: 'Navbar', href: '/components/navbar/' },
+	{ text: 'Button', href: '/components/button/' },
+];
+---
+
+<NavItemsDesktop items={currentItems} />
+```
+
+<div class="not-content demo">
+	<NavItemsDesktop items={currentItems} />
+</div>
+
 ### Navbar
 
 | Prop        | Type                                                                                           | Required | Default        |
@@ -194,14 +220,15 @@ Every other `<header>` attribute passes through to the element. The slots are `n
 
 ### NavLogo
 
-| Prop   | Type     | Required           | Default |
-| ------ | -------- | ------------------ | ------- |
-| `text` | `string` | Yes, unless `src`  | —       |
-| `src`  | `string` | Yes, unless `text` | —       |
-| `alt`  | `string` | With `src`         | —       |
-| `href` | `string` | No                 | `'/'`   |
+| Prop    | Type     | Required           | Default |
+| ------- | -------- | ------------------ | ------- |
+| `text`  | `string` | Yes, unless `src`  | —       |
+| `src`   | `string` | Yes, unless `text` | —       |
+| `alt`   | `string` | With `src`         | —       |
+| `href`  | `string` | No                 | `'/'`   |
+| `class` | `string` | No                 | —       |
 
-Every other `<a>` attribute passes through to the element.
+A consumer `class` is merged with `nf-nav-logo`; every other `<a>` attribute passes through to the element.
 
 ### NavItemsDesktop
 
@@ -240,6 +267,9 @@ Every other `<ul>` attribute passes through to the element.
 | `--nf-navbar-z-index`             | Stacking order of the sticky bar                        |
 | `--nf-navbar-transition-duration` | Duration of the menu's slide                            |
 | `--nf-nav-logo-block-size`        | Height of an image logo                                 |
+| `--nf-nav-logo-font-size`         | Font size of the logo text                              |
+| `--nf-nav-logo-font-weight`       | Font weight of the logo text                            |
+| `--nf-nav-logo-color`             | Color of the logo text                                  |
 
 ### Theming
 
@@ -250,6 +280,8 @@ Set the variables in a class from a global stylesheet and pass it to the compone
 	--nf-navbar-text-color: var(--nf-green-l-80);
 	--nf-navbar-surface-color: var(--nf-green-l-20);
 	--nf-navbar-active-color: var(--nf-orange-l-70);
+	--nf-nav-logo-font-weight: 400;
+	--nf-nav-logo-color: var(--nf-orange-l-70);
 }
 ```
 
@@ -295,5 +327,7 @@ Set the variables in a class from a global stylesheet and pass it to the compone
 		--nf-navbar-text-color: var(--nf-green-l-80);
 		--nf-navbar-surface-color: var(--nf-green-l-20);
 		--nf-navbar-active-color: var(--nf-orange-l-70);
+		--nf-nav-logo-font-weight: 400;
+		--nf-nav-logo-color: var(--nf-orange-l-70);
 	}
 `}</style>
