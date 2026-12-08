@@ -19,7 +19,12 @@ const { items, class: className, ...attrs } = Astro.props;
 <ul {...attrs} class:list={["nf-nav-social", className]}>
 	{items.map(({ icon: Icon, href, label }) => (
 		<li>
-			<a class="nf-nav-social-link" href={href} aria-label={label}>
+			<a
+				class="nf-nav-social-link"
+				href={href}
+				aria-label={label}
+				target="_blank"
+			>
 				<span class="nf-nav-social-icon" aria-hidden="true">
 					<Icon width="1em" height="1em" stroke-width="2" />
 				</span>

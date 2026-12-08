@@ -7,6 +7,24 @@ interface Props extends HTMLAttributes<"ul"> {
 }
 
 const { items, class: className, ...attrs } = Astro.props;
+
+/*
+ * A link is current when its href is the page's path exactly. Trailing
+ * slashes, a query string and a fragment are ignored, and only an internal
+ * absolute href takes part. An explicit `current` wins over the URL.
+ *
+ * Keep in sync with NavItemsDesktop.astro.
+ */
+const pagePath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+function isCurrent(href: string, current: boolean | undefined) {
+	if (current !== undefined) return current;
+	if (!href.startsWith("/") || href.startsWith("//")) return false;
+
+	const hrefPath = new URL(href, Astro.url).pathname.replace(/\/+$/, "") || "/";
+
+	return hrefPath === pagePath;
+}
 ---
 
 <ul {...attrs} class:list={["nf-nav-items-mobile", className]}>
@@ -15,7 +33,7 @@ const { items, class: className, ...attrs } = Astro.props;
 			<a
 				class="nf-nav-items-mobile-link"
 				href={href}
-				aria-current={current ? "page" : undefined}
+				aria-current={isCurrent(href, current) ? "page" : undefined}
 			>
 				{Icon && (
 					<span class="nf-nav-items-mobile-icon" aria-hidden="true">
@@ -52,6 +70,7 @@ const { items, class: className, ...attrs } = Astro.props;
 		padding: var(--nf-spacing-base);
 		color: inherit;
 		font-size: 1rem;
+		font-weight: 500;
 		text-decoration: none;
 
 		&:focus-visible {
