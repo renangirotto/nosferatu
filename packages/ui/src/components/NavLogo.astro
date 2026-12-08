@@ -21,10 +21,9 @@ const { text, src, alt, href = "/", class: className, ...attrs } = Astro.props;
 
 		display: inline-flex;
 		align-items: center;
-		color: inherit;
-		font-size: 1.5rem;
-		font-weight: 700;
-		line-height: 1;
+		color: var(--nf-nav-logo-color, inherit);
+		font-size: var(--nf-nav-logo-font-size, 1.5rem);
+		font-weight: var(--nf-nav-logo-font-weight, 700);
 		text-decoration: none;
 
 		&:focus-visible {
