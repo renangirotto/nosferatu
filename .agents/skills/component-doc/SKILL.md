@@ -48,6 +48,7 @@ Every page has these parts, in this order. Headings are verbatim:
 | Color variants          | `## Color variants` | only if the component has `color`      |
 | States                  | `## States`         | only if the component has states       |
 | Icons                   | `## Icons`          | only if the component has an icon prop |
+| Link                    | `## Link`           | only if a prop selects a link element  |
 | Props                   | `## Props`          | only if the component has its own prop |
 | CSS Variables           | `## CSS Variables`  | always                                 |
 | Theming                 | `### Theming`       | always, inside `CSS Variables`         |
@@ -122,6 +123,26 @@ Each state gets its **own `###` heading** (`### Disabled`, `### Open`, `### Load
 
 Show the icon prop in use, with code and a live render. If the library supplies defaults, say so; if it ships no icon set, say that the prop takes a component and the docs' icons come from a package the site installs.
 
+### `## Link`
+
+Only for a component that renders a different element when a prop selects a link form. Show that form in one code block, then the same markup rendered live, and keep the demo inside a `not-content demo` wrapper like the others:
+
+````mdx
+## Link
+
+Pass `href` and the component renders as a link.
+
+```astro title=".astro" frame="terminal"
+<Button href="/components/button/">Read the docs</Button>
+```
+
+<div class="not-content demo">
+	<Button href="/components/button/">Read the docs</Button>
+</div>
+````
+
+Point the `href` at a real route on the docs site, so a reader who clicks it reaches a page rather than a 404. Say in one line that the link looks like the component in its other form; do not explain how the element is chosen or how the styles are shared.
+
 ### `## Props`
 
 Exactly four columns, no notes:
@@ -130,20 +151,20 @@ Exactly four columns, no notes:
 | Prop    | Type                                       | Required | Default      |
 | ------- | ------------------------------------------ | -------- | ------------ |
 | `color` | `'blue' \| 'cyan' \| …`                    | No       | grey (unset) |
-| `type`  | `'button' \| 'submit' \| 'reset'`          | No       | `'button'`   |
+| `href`  | `string`                                   | No       | —            |
 ```
 
 - Write the type exactly as the component declares it, escaping `|` as `\|`. A prop typed as a component is written `component`.
 - `color`'s default is `grey (unset)`, never a hue. Leave Default empty (`—`) for a required prop or an optional one with no default.
-- List a native attribute only when the component sets its default (`type` on a button).
+- List a native attribute only when the component sets its default (`href` on `NavLogo`). One that is only forwarded is documented by the line after the table, never as a prop.
 
-After the table, one line naming the native element whose attributes pass through, and any slot:
+After the table, one line naming every native element whose attributes pass through, and any slot:
 
 ```mdx
-Every other `<button>` attribute passes through to the element. The default slot is the button's label.
+Every other `<button>` attribute passes through when `href` is omitted, and every other `<a>` attribute when it is passed. The default slot is the label.
 ```
 
-**No props of its own, no `## Props`.** A component that only forwards native attributes (`Container`) gets no Props heading and no empty table — never a row of dashes. A native attribute whose default the component sets (`type` on `Button`) does count as a prop. Without the section, the pass-through/slot line closes `## Usage` instead, right after the demo.
+**No props of its own, no `## Props`.** A component that only forwards native attributes (`Container`) gets no Props heading and no empty table — never a row of dashes. A native attribute whose default the component sets (`href` on `NavLogo`) does count as a prop. Without the section, the pass-through/slot line closes `## Usage` instead, right after the demo.
 
 ### `## CSS Variables`
 
