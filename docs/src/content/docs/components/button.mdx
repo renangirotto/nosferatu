@@ -6,7 +6,7 @@ description: A raised button in any palette hue, customized through --nf-button-
 import Button from 'astro-nosferatu/components/Button.astro';
 import DarkModeSwitch from '@/components/DarkModeSwitch.astro';
 
-A raised button built on the native `<button>` element. It sinks when hovered and presses flat when clicked.
+A raised button built on the native `<button>` element that renders as an `<a>` when it has an `href`. It sinks when hovered and presses flat when clicked.
 
 Every component is built for both light and dark color schemes. Switch the site's theme to see this one in each:
 
@@ -70,14 +70,28 @@ The native `disabled` attribute fades the button and stops it from moving.
 	<Button color="green" disabled>Disabled</Button>
 </div>
 
+## Link
+
+Pass `href` and the component renders as a link, with the same styling as the button of its color.
+
+```astro title=".astro" frame="terminal"
+<Button href="/components/button/">Read the docs</Button>
+```
+
+<div class="not-content demo">
+	<Button href="/components/button/">Read the docs</Button>
+</div>
+
 ## Props
 
 | Prop    | Type                                                                                           | Required | Default      |
 | ------- | ---------------------------------------------------------------------------------------------- | -------- | ------------ |
 | `color` | `'blue' \| 'cyan' \| 'green' \| 'grey' \| 'orange' \| 'pink' \| 'purple' \| 'red' \| 'yellow'` | No       | grey (unset) |
-| `type`  | `'button' \| 'submit' \| 'reset'`                                                              | No       | `'button'`   |
+| `href`  | `string`                                                                                       | No       | —            |
 
-Every other `<button>` attribute passes through to the element. The default slot is the button's label.
+Every other `<button>` attribute passes through when `href` is omitted, and every other `<a>` attribute when it is passed. The default slot is the label.
+
+The component sets no `type` of its own, so pass `type="button"` when a button must not submit its form.
 
 ## CSS Variables
 
