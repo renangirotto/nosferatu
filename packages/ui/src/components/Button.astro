@@ -2,27 +2,46 @@
 import type { HTMLAttributes } from "astro/types";
 import type { ColorPalette } from "../types/components";
 
-interface Props extends HTMLAttributes<"button"> {
+/* A link when `href` is given, a button otherwise, each typed with its own native attributes */
+interface ButtonProps extends HTMLAttributes<"button"> {
 	color?: ColorPalette;
+	href?: undefined;
 }
 
+interface LinkProps extends HTMLAttributes<"a"> {
+	color?: ColorPalette;
+	href: string;
+}
+
+type Props = ButtonProps | LinkProps;
+
 const {
+	href,
 	color,
-	type = "button",
 	class: className,
 	"data-ui-color": _controlled,
 	...attrs
 } = Astro.props;
 ---
 
-<button
-	{...attrs}
-	type={type}
-	data-ui-color={color}
-	class:list={["nf-button", className]}
->
-	<slot />
-</button>
+{href === undefined ? (
+	<button
+		{...attrs}
+		data-ui-color={color}
+		class:list={["nf-button", className]}
+	>
+		<slot />
+	</button>
+) : (
+	<a
+		{...attrs}
+		href={href}
+		data-ui-color={color}
+		class:list={["nf-button", className]}
+	>
+		<slot />
+	</a>
+)}
 
 <style>
 	.nf-button {
@@ -44,7 +63,11 @@ const {
 			light-dark(var(--nf-grey-l-80), var(--nf-grey-d-90))
 		);
 		font-family: var(--nf-font-family);
+		/* `typography.css` sizes a button but not an anchor, so the link form sets it too */
+		font-size: var(--nf-typography-font-size-base);
 		font-weight: 600;
+		/* The link form keeps the button's presentation: no underline, no link color */
+		text-decoration: none;
 		background-color: var(
 			--nf-button-color,
 			light-dark(var(--nf-grey-l-40), var(--nf-grey-d-50))

@@ -35,36 +35,55 @@ Indent with **tabs**, in both the frontmatter and the `<style>` block.
 import type { HTMLAttributes } from 'astro/types';
 import type { ColorPalette } from '../types/components';
 
-interface Props extends HTMLAttributes<'button'> {
+/* A link when `href` is given, a button otherwise, each typed with its own native attributes */
+interface ButtonProps extends HTMLAttributes<'button'> {
 	color?: ColorPalette;
+	href?: undefined;
 }
 
-const { color, type = 'button', class: className, ...attrs } = Astro.props;
+interface LinkProps extends HTMLAttributes<'a'> {
+	color?: ColorPalette;
+	href: string;
+}
+
+type Props = ButtonProps | LinkProps;
+
+const { href, color, class: className, ...attrs } = Astro.props;
 ---
 ```
 
 - Extend `HTMLAttributes<'<element>'>` so every native attribute keeps working and stays type-checked.
+- When one prop decides which element renders, type the props as a **union of one interface per element**, with the deciding prop typed `undefined` on the other member as the discriminator (`href?: undefined` against `href: string`). Do not intersect two elements' attribute types: `HTMLAttributes<'button'>` and `HTMLAttributes<'a'>` both declare `type`, with incompatible types. The union also makes a mixed usage such as `<Button href="/x" disabled>` fail `astro check` instead of rendering an attribute that does nothing.
 - Reuse a shared prop type when one exists: the palette hues are `ColorPalette` in [src/types/components.ts](../../../packages/ui/src/types/components.ts), and a type two components need belongs there rather than restated in each.
 - **Import internal modules by relative path — never through the `@/*` alias.** The alias is real (`packages/ui/tsconfig.json` maps it, and the docs site mirrors it), but it is for code that is _not_ published. A consumer compiles this file without the library's `tsconfig.json`, so `@/types/components` resolves to nothing on their side: the build still passes, because `import type` is erased, and the prop quietly becomes `any` — a wrong `color` stops being an error in their editor and their `astro check`. Measured, not theoretical.
 - Enumerate your own props as string literal unions, never `string`. The union is the API: a wrong value must fail `astro check`. Note that `astro check` type-checks `.astro` files only — a wrong value inside an `.mdx` docs page is **not** reported, so verify a new union from a scratch `.astro` file.
-- Give every added prop a default, and destructure the native defaults you want to set (`type = 'button'`). **`color` is the exception: it has no default in the frontmatter.** Leave it `undefined` and the component renders grey through a CSS fallback (step 4b), with no `data-ui-color` attribute — Astro omits an attribute whose value is `undefined`, so `data-ui-color={color}` needs no conditional.
+- Give every added prop a default, and destructure the native defaults you want to set. **`color` is the exception: it has no default in the frontmatter.** Leave it `undefined` and the component renders grey through a CSS fallback (step 4b), with no `data-ui-color` attribute — Astro omits an attribute whose value is `undefined`, so `data-ui-color={color}` needs no conditional.
+- **Do not own a native attribute the element already takes.** `Button` renders no `type` of its own: a consumer's `type` reaches the element through the spread like any other native attribute. A native attribute the component never sets is forwarded, never declared as one of its props and never listed in the docs table.
 - Pull `class` out as `className` and collect the rest in `...attrs`.
 
 ### 3. Forward everything in the markup
 
 ```astro
-<button {...attrs} type={type} data-ui-color={color} class:list={['nf-button', className]}>
-	<slot />
-</button>
+{href === undefined ? (
+	<button {...attrs} data-ui-color={color} class:list={['nf-button', className]}>
+		<slot />
+	</button>
+) : (
+	<a {...attrs} href={href} data-ui-color={color} class:list={['nf-button', className]}>
+		<slot />
+	</a>
+)}
 ```
 
+- **One element chosen by a prop: one class, two branches, spread first in each.** Both branches carry the same class list and the same slot, so the component stays one visual thing. Branch on the prop being `undefined`, not on its truthiness: `href === undefined`, so an empty `href` still renders a link.
 - Spread `{...attrs}` so `disabled`, `aria-*`, `name`, `data-*` and event attributes pass through.
 - **Take the attributes you control out of `attrs`, and spread first.** Astro emits every attribute it is given, so a consumer writing `<Button data-ui-color="teal">` would produce `data-ui-color` twice — and an HTML parser keeps the _first_ one, whichever order you render them in. The component would then carry a value no rule matches, and — worse — with no `color` passed it would carry an attribute it should not have at all. Destructure the controlled attribute away so it can never reach the element, and still put your own derived attributes after the spread:
 
 ```astro
-const { color, type = 'button', class: className, 'data-ui-color': _controlled, ...attrs } = Astro.props;
+const { href, color, class: className, 'data-ui-color': _controlled, ...attrs } = Astro.props;
 ```
 
+- A destructure from a union gives `...attrs` a union of the two rest types. If `astro check` rejects spreading that union into one branch, assert the type at the use site (`{...(attrs as HTMLAttributes<'a'>)}`) — a type-level fix, erased at build time.
 - `class:list` merges the consumer's `class` with the component's own. Never interpolate `class` into a template string, and never drop it.
 - Render children through `<slot />`.
 
