@@ -37,6 +37,9 @@ export type NavItem = {
 	href: string;
 	/** Rendered before the text, hidden from assistive technology. */
 	icon?: IconComponent;
-	/** Marks the link `aria-current="page"` and draws it in the active color. */
+	/**
+	 * Forces (`true`) or suppresses (`false`) the current state. When omitted,
+	 * the link is current if its internal absolute `href` matches the page's path.
+	 */
 	current?: boolean;
 };
