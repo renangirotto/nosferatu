@@ -25,8 +25,8 @@
 	);
 
 	/* h1 */
-	--nf-typography-font-size-h1-min: 3rem;
-	--nf-typography-font-size-h1-max: 3.5rem;
+	--nf-typography-font-size-h1-min: 2.5rem;
+	--nf-typography-font-size-h1-max: 2.75rem;
 	--nf-typography-font-size-h1: calc(
 		var(--nf-typography-font-size-h1-min) +
 			var(--nf-typography-viewport-progress) *
@@ -37,8 +37,8 @@
 	);
 
 	/* h2 */
-	--nf-typography-font-size-h2-min: 2.5rem;
-	--nf-typography-font-size-h2-max: 3rem;
+	--nf-typography-font-size-h2-min: 2rem;
+	--nf-typography-font-size-h2-max: 2.25rem;
 	--nf-typography-font-size-h2: calc(
 		var(--nf-typography-font-size-h2-min) +
 			var(--nf-typography-viewport-progress) *
@@ -49,8 +49,8 @@
 	);
 
 	/* h3 */
-	--nf-typography-font-size-h3-min: 2rem;
-	--nf-typography-font-size-h3-max: 2.5rem;
+	--nf-typography-font-size-h3-min: 1.75rem;
+	--nf-typography-font-size-h3-max: 2rem;
 	--nf-typography-font-size-h3: calc(
 		var(--nf-typography-font-size-h3-min) +
 			var(--nf-typography-viewport-progress) *
@@ -62,7 +62,7 @@
 
 	/* p */
 	--nf-typography-font-size-base-min: 1rem;
-	--nf-typography-font-size-base-max: 1.125rem;
+	--nf-typography-font-size-base-max: 1rem;
 	--nf-typography-font-size-base: calc(
 		var(--nf-typography-font-size-base-min) +
 			var(--nf-typography-viewport-progress) *

@@ -37,17 +37,11 @@ const { title, description, lang = "en", imageSocialMedia } = Astro.props;
 
 <style>
 	.nf-layout-blog-article {
-		/*
-	   * The article's own fonts, defaulting to the library's. Going through a
-	   * layout-scoped property is what lets a consumer re-tune one article
-	   * without moving the page's general font.
-	   */
 		--nf-layout-blog-article-font-family: var(--nf-font-family-blog-post);
 		--nf-layout-blog-article-font-family-code: var(
 			--nf-font-family-code-blog-post
 		);
 		--nf-layout-blog-article-font-weight: var(--nf-font-weight);
-		/* Inherited by the Container around the article: the narrow measure. */
 		--nf-container-max-inline-size: var(--nf-container-small-size);
 
 		p {
@@ -55,22 +49,23 @@ const { title, description, lang = "en", imageSocialMedia } = Astro.props;
 			font-weight: var(--nf-layout-blog-article-font-weight);
 		}
 
-		/*
-	   * Family only: a weight here would un-bold every <strong> in the article.
-	   * Headings are deliberately left out — they inherit the page's general
-	   * font, so an article reads as Outfit for structure and the article font
-	   * for prose.
-	   */
 		strong,
 		span,
 		a {
 			font-family: var(--nf-layout-blog-article-font-family);
 		}
 
-		/*
-	   * A fenced code block is <pre><code>, and <pre> carries the UA's own
-	   * monospace, which beats inheritance — so both need the rule.
-	   */
+		a {
+			border-radius: var(--nf-border-radius-base-low-1);
+			color: var(--nf-layout-blog-article-link-color, var(--nf-purple-d-60));
+			background: transparent;
+			transition: background 0.25s ease-in-out;
+
+			&:hover {
+				background: var(--nf-purple-d-60-25);
+			}
+		}
+
 		code,
 		pre {
 			font-family: var(--nf-layout-blog-article-font-family-code);
