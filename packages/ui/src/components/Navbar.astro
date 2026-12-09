@@ -162,7 +162,7 @@ const menuId = `nf-navbar-menu-${crypto.randomUUID().slice(0, 8)}`;
 	.nf-navbar-container {
 		/* 64px between the logo and the desktop list: two of the largest step */
 		--nf-navbar-logo-gap: calc(2 * var(--nf-spacing-base-up-4));
-		--nf-navbar-gap: var(--nf-spacing-base-up-2);
+		--nf-navbar-gap: var(--nf-spacing-base);
 
 		display: flex;
 		align-items: center;
@@ -190,8 +190,7 @@ const menuId = `nf-navbar-menu-${crypto.randomUUID().slice(0, 8)}`;
 	.nf-navbar-burger {
 		display: flex;
 		flex: none;
-		/* The icons are 1em, so this is their size */
-		font-size: 22px;
+		font-size: 24px;
 		padding: var(--nf-spacing-base-low-3);
 		border: none;
 		border-radius: var(--nf-border-radius-base-low-1);
