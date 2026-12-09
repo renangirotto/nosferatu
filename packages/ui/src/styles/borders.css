@@ -6,6 +6,7 @@
  * Absolute px, like the spacing scale — a corner is geometry, not type.
  */
 :root {
+	--nf-border-radius-base-low-2: 2px;
 	--nf-border-radius-base-low-1: 4px;
 	--nf-border-radius-base: 8px;
 	--nf-border-radius-base-up-1: 12px;
