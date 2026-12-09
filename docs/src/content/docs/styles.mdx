@@ -182,14 +182,14 @@ Both scales are absolute `px`, not `rem`. They are geometry, so they stay put wh
 
 ### Container
 
-General-purpose container widths, shared by any layout or component that needs a measure — [Container](/components/container/) defaults to the large one, and [BlogArticle](/layouts/blog-article/) caps its article at the small one:
+General-purpose container widths, shared by any layout or component that needs a measure — [Container](../components/container/) defaults to the large one, and [BlogArticle](../layouts/blog-article/) caps its article at the small one:
 
 | Token                       | Value    |
 | --------------------------- | -------- |
 | `--nf-container-small-size` | `856px`  |
 | `--nf-container-large-size` | `1088px` |
 
-`--nf-container-max-inline-size` is not one of these tokens: it is the [Container](/components/container/) component's own variable for setting one container's width.
+`--nf-container-max-inline-size` is not one of these tokens: it is the [Container](../components/container/) component's own variable for setting one container's width.
 
 Override a token on `:root` in unlayered CSS to move every container that uses it at once:
 
@@ -364,7 +364,7 @@ import 'astro-nosferatu/styles/typography.css';
 
 It is the one library stylesheet besides the reset that styles your own markup. On those four elements it sets `font-size` and nothing else — no color, line-height or margin — and it additionally sets the font family and weight of `body`, which is covered under [Fonts](#fonts) below. `a` is deliberately left out of the scale, so a link inside a heading renders at the heading's size instead of shrinking to body size. `h4`, `h5` and `h6` are left alone too.
 
-[**See it live →**](/examples/typography/) — a standalone page that loads the library's styles and nothing else, reporting the viewport width, each element's computed size as you resize, and the computed font of `body`.
+[**See it live →**](../examples/typography/) — a standalone page that loads the library's styles and nothing else, reporting the viewport width, each element's computed size as you resize, and the computed font of `body`.
 
 ### Properties
 
@@ -442,19 +442,19 @@ It relies on the CSS [`progress()`](https://developer.mozilla.org/en-US/docs/Web
 :::
 
 :::note[Why the headings on this page are not fluid]
-These docs are a Starlight site, and Starlight declares its own cascade layers _after_ importing the library. Later-declared layers win, so Starlight's heading rules outrank `nosferatu.typography` here — only the paragraphs on this page are sized by the scale. That is ordinary layer precedence rather than a defect, and it is why the demo lives on [its own page](/examples/typography/). The same happens in your project if you declare layers after loading `index.css`.
+These docs are a Starlight site, and Starlight declares its own cascade layers _after_ importing the library. Later-declared layers win, so Starlight's heading rules outrank `nosferatu.typography` here — only the paragraphs on this page are sized by the scale. That is ordinary layer precedence rather than a defect, and it is why the demo lives on [its own page](../examples/typography/). The same happens in your project if you declare layers after loading `index.css`.
 :::
 
 ## Fonts
 
 The library uses three typefaces, each with a job:
 
-| Property                          | Default                                                                                                       | Where it applies                                                           |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `--nf-font-family`                | `'Outfit Variable', 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`                       | `body` — the whole page, by inheritance                                    |
-| `--nf-font-family-blog-post`      | `'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif` | `p`, `strong`, `span` and `a` inside [BlogArticle](/layouts/blog-article/) |
-| `--nf-font-family-code-blog-post` | `'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace`                    | `code` and `pre` inside [BlogArticle](/layouts/blog-article/)              |
-| `--nf-font-weight`                | `400`                                                                                                         | `body`, and `BlogArticle`'s paragraphs                                     |
+| Property                          | Default                                                                                                       | Where it applies                                                             |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `--nf-font-family`                | `'Outfit Variable', 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`                       | `body` — the whole page, by inheritance                                      |
+| `--nf-font-family-blog-post`      | `'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif` | `p`, `strong`, `span` and `a` inside [BlogArticle](../layouts/blog-article/) |
+| `--nf-font-family-code-blog-post` | `'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace`                    | `code` and `pre` inside [BlogArticle](../layouts/blog-article/)              |
+| `--nf-font-weight`                | `400`                                                                                                         | `body`, and `BlogArticle`'s paragraphs                                       |
 
 All four are declared on `:root` by `typography.css`.
 
