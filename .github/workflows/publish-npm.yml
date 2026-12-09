@@ -1,0 +1,88 @@
+# Publishes `astro-nosferatu` to npm with trusted publishing (OIDC): no npm
+# token is stored in the repository. Running this workflow manually and calling
+# it from `release-ui.yml` are both supported.
+#
+# npm validates the *calling* workflow's filename, so the package needs a
+# trusted publisher entry for each entry point:
+#   - `release-ui.yml`   (this workflow called via `workflow_call`)
+#   - `publish-npm.yml`  (this workflow dispatched directly)
+# Both use the same owner, repository, and (empty) environment.
+#
+# The job needs `id-token: write`; npm exchanges that OIDC token for a
+# short-lived publish token. Provenance is attached automatically because the
+# repository and package are public. Do not set `registry-url` on setup-node:
+# it writes a placeholder token, which stops npm from using OIDC.
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag to publish, for example astro-nosferatu@1.2.3
+        required: true
+        type: string
+  workflow_call:
+    inputs:
+      ref:
+        description: Tag to publish, for example astro-nosferatu@1.2.3
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish-npm-${{ inputs.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check the tag matches the package version
+        env:
+          REF: ${{ inputs.ref }}
+        run: |
+          version=$(node -p "require('./packages/ui/package.json').version")
+          tag="astro-nosferatu@$version"
+          if [ "$REF" != "$tag" ]; then
+            echo "::error::Ref '$REF' does not match the package version tag '$tag'."
+            exit 1
+          fi
+
+      - name: Check the version is not already published
+        run: |
+          version=$(node -p "require('./packages/ui/package.json').version")
+          if npm view "astro-nosferatu@$version" version >/dev/null 2>&1; then
+            echo "::error::astro-nosferatu@$version is already published."
+            exit 1
+          fi
+
+      - name: Install an npm that supports trusted publishing
+        run: |
+          npm install --global npm@latest
+          npm --version
+
+      - name: Publish
+        working-directory: packages/ui
+        run: npm publish --access public

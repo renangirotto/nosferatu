@@ -2,8 +2,11 @@
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import { base, site } from "./site.config.mjs";
 
 export default defineConfig({
+	site,
+	base,
 	vite: {
 		resolve: {
 			alias: {
