@@ -4,19 +4,27 @@
  * the layout renders its own document, so it cannot be embedded in a docs page.
  */
 import BlogArticle from "astro-nosferatu/layouts/BlogArticle.astro";
+import Button from "astro-nosferatu/components/Button.astro";
 ---
 
 <BlogArticle
 	title="Nosferatu, a sympathy for the night"
 	description="A worked example of the BlogArticle layout, rendered as its own document."
+	date={new Date("2026-12-09T00:00:00Z")}
 	lang="en"
 	imageSocialMedia="/og/blog-article.png"
 >
+	<Button data-theme-switch type="button">
+		Switch color scheme
+	</Button>
 	<p>
-		This page is the whole document the layout produced. Everything above — the
-		heading and the paragraph under it — comes from the layout's
-		<code>title</code> and <code>description</code> props; everything from here
-		down is the default slot.
+		This page is the whole document the layout produced. Everything above the
+		button — the heading, the paragraph under it and the date line — comes from
+		the layout's <code>title</code>, <code>description</code> and
+		<code>date</code> props; the button and everything below it is the default
+		slot. The button flips the document's <code>color-scheme</code>, so you can
+		watch the <code>light-dark()</code> palette resolve both ways without
+		changing your operating system's preference.
 	</p>
 	<p>
 		View the source of this page: its head is <code>BaseHead</code>, so it
@@ -29,7 +37,8 @@ import BlogArticle from "astro-nosferatu/layouts/BlogArticle.astro";
 	<h2>Slot content is ordinary markup</h2>
 	<p>
 		Headings, lists and components all render inside the <code>article</code>,
-		after the description paragraph, in the order they were written.
+		after the description paragraph and the date line, in the order they were
+		written.
 	</p>
 	<ul>
 		<li>
@@ -37,6 +46,10 @@ import BlogArticle from "astro-nosferatu/layouts/BlogArticle.astro";
 		</li>
 		<li>
 			The page description metadata is the <code>description</code> prop.
+		</li>
+		<li>
+			The date line is the <code>date</code> prop, written in the page's
+			<code>lang</code>.
 		</li>
 		<li>Nothing else is added around them.</li>
 	</ul>
@@ -54,4 +67,17 @@ import BlogArticle from "astro-nosferatu/layouts/BlogArticle.astro";
 		Fontsource packages itself. Without them every stack falls back to a system
 		font.
 	</p>
+	<script is:inline>
+		const root = document.documentElement;
+		const switchButton = document.querySelector("[data-theme-switch]");
+		const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+		/* The inline value wins once set; until then the OS decides the scheme. */
+		const currentScheme = () =>
+			root.style.colorScheme || (media.matches ? "dark" : "light");
+
+		switchButton?.addEventListener("click", () => {
+			root.style.colorScheme = currentScheme() === "dark" ? "light" : "dark";
+		});
+	</script>
 </BlogArticle>

@@ -81,6 +81,7 @@
 body {
 	font-family: var(--nf-font-family);
 	font-weight: var(--nf-font-weight);
+	color: light-dark(var(--nf-grey-d-100), var(--nf-grey-l-10));
 }
 
 /*

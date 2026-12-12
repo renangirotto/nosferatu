@@ -9,12 +9,23 @@ import Container from "../components/Container.astro";
 
 interface Props {
 	title: string;
-	description: string;
+	description?: string;
+	date?: Date;
 	lang?: string;
 	imageSocialMedia?: string;
 }
 
-const { title, description, lang = "en", imageSocialMedia } = Astro.props;
+const { title, description, date, lang = "en", imageSocialMedia } = Astro.props;
+
+/* A static build formats once, in UTC: the build machine's zone must not
+ * decide which calendar day the reader sees. */
+const dateTime = date?.toISOString().slice(0, 10);
+const dateLabel = date
+	? new Intl.DateTimeFormat(lang, {
+			dateStyle: "long",
+			timeZone: "UTC",
+		}).format(date)
+	: undefined;
 ---
 
 <BaseHtml lang={lang}>
@@ -28,7 +39,12 @@ const { title, description, lang = "en", imageSocialMedia } = Astro.props;
 		<Container>
 			<article class="nf-layout-blog-article-content">
 				<h1>{title}</h1>
-				<p>{description}</p>
+				{description && <p>{description}</p>}
+				{date && (
+					<time class="nf-layout-blog-article-date" datetime={dateTime}>
+						{dateLabel}
+					</time>
+				)}
 				<slot />
 			</article>
 		</Container>
@@ -42,6 +58,11 @@ const { title, description, lang = "en", imageSocialMedia } = Astro.props;
 			--nf-font-family-code-blog-post
 		);
 		--nf-layout-blog-article-font-weight: var(--nf-font-weight);
+		--nf-layout-blog-article-date-font-size: 0.875rem;
+		--nf-layout-blog-article-date-color: light-dark(
+			var(--nf-grey-l-60),
+			var(--nf-grey-d-40)
+		);
 		--nf-container-max-inline-size: 720px;
 
 		container: nf-layout / inline-size;
@@ -76,10 +97,24 @@ const { title, description, lang = "en", imageSocialMedia } = Astro.props;
 			}
 		}
 
+		h1,
+		h2,
+		h3,
 		p {
 			@container nf-layout (width >= 856px) {
 				padding-inline: var(--nf-spacing-base);
 			}
+		}
+
+		/*
+		 * Classed on purpose: slot content legitimately contains its own <time>,
+		 * and an element selector would restyle it as a block-level date line.
+		 */
+		.nf-layout-blog-article-date {
+			display: block;
+			margin-block-end: var(--nf-spacing-base-up-4);
+			font-size: var(--nf-layout-blog-article-date-font-size);
+			color: var(--nf-layout-blog-article-date-color);
 		}
 
 		strong,
