@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"figure"> {
+	caption?: string;
+	size?: "full" | "medium";
+}
+
+const {
+	caption,
+	size = "full",
+	class: className,
+	"data-ui-size": _controlled,
+	...attrs
+} = Astro.props;
+---
+
+<figure {...attrs} data-ui-size={size} class:list={["nf-figure", className]}>
+	<slot />
+	{caption && <figcaption class="nf-figure-caption">{caption}</figcaption>}
+</figure>
+
+<style>
+	.nf-figure {
+		--nf-figure-medium-max-inline-size: 560px;
+		--nf-figure-caption-font-size: 0.875rem;
+		--nf-figure-caption-color: light-dark(
+			var(--nf-grey-l-60),
+			var(--nf-grey-d-40)
+		);
+
+		inline-size: 100%;
+		margin-block: var(--nf-spacing-base-up-2);
+
+		&[data-ui-size="medium"] {
+			max-inline-size: var(--nf-figure-medium-max-inline-size);
+			margin-inline: auto;
+		}
+	}
+
+	.nf-figure-caption {
+		margin-block-start: var(--nf-spacing-base-low-2);
+		color: var(--nf-figure-caption-color);
+		font-size: var(--nf-figure-caption-font-size);
+		font-style: italic;
+		text-align: center;
+	}
+</style>

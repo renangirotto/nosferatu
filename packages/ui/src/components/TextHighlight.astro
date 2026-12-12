@@ -1,0 +1,104 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import type { ColorPalette } from "../types/components";
+
+interface Props extends HTMLAttributes<"strong"> {
+	color?: ColorPalette;
+}
+
+const {
+	color,
+	class: className,
+	"data-ui-color": _controlled,
+	...attrs
+} = Astro.props;
+---
+
+<strong
+	{...attrs}
+	data-ui-color={color}
+	class:list={["nf-text-highlight", className]}
+>
+	<slot />
+</strong>
+
+<style>
+	/*
+	 * A palette pair per hue, set directly instead of through a component-scoped
+	 * property: the component has no theming hook of its own, so there is nothing
+	 * for an ancestor to reach.
+	 */
+	.nf-text-highlight {
+		display: inline-block;
+		padding-inline: var(--nf-spacing-base-low-4);
+		color: light-dark(var(--nf-grey-l-70), var(--nf-grey-d-30));
+		background-color: light-dark(
+			var(--nf-grey-l-40-25),
+			var(--nf-grey-d-50-25)
+		);
+
+		&[data-ui-color="blue"] {
+			color: light-dark(var(--nf-blue-l-60), var(--nf-blue-d-20));
+			background-color: light-dark(
+				var(--nf-blue-l-40-25),
+				var(--nf-blue-d-50-25)
+			);
+		}
+
+		&[data-ui-color="cyan"] {
+			color: light-dark(var(--nf-cyan-l-60), var(--nf-cyan-d-20));
+			background-color: light-dark(
+				var(--nf-cyan-l-40-25),
+				var(--nf-cyan-d-50-25)
+			);
+		}
+
+		&[data-ui-color="green"] {
+			color: light-dark(var(--nf-green-l-60), var(--nf-green-d-20));
+			background-color: light-dark(
+				var(--nf-green-l-40-25),
+				var(--nf-green-d-50-25)
+			);
+		}
+
+		&[data-ui-color="orange"] {
+			color: light-dark(var(--nf-orange-l-60), var(--nf-orange-d-20));
+			background-color: light-dark(
+				var(--nf-orange-l-40-25),
+				var(--nf-orange-d-50-25)
+			);
+		}
+
+		&[data-ui-color="pink"] {
+			color: light-dark(var(--nf-pink-l-60), var(--nf-pink-d-20));
+			background-color: light-dark(
+				var(--nf-pink-l-40-25),
+				var(--nf-pink-d-50-25)
+			);
+		}
+
+		&[data-ui-color="purple"] {
+			color: light-dark(var(--nf-purple-l-60), var(--nf-purple-d-20));
+			background-color: light-dark(
+				var(--nf-purple-l-40-25),
+				var(--nf-purple-d-50-25)
+			);
+		}
+
+		&[data-ui-color="red"] {
+			color: light-dark(var(--nf-red-l-60), var(--nf-red-d-20));
+			background-color: light-dark(
+				var(--nf-red-l-40-25),
+				var(--nf-red-d-50-25)
+			);
+		}
+
+		&[data-ui-color="yellow"] {
+			color: light-dark(var(--nf-yellow-l-60), var(--nf-yellow-d-30));
+			background-color: light-dark(
+				var(--nf-yellow-l-40-25),
+				var(--nf-yellow-d-50-25)
+			);
+		}
+	}
+</style>

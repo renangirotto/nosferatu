@@ -1,0 +1,106 @@
+---
+title: TextHighlight
+description: A highlighted phrase in any palette hue, built on the native strong element.
+---
+
+import TextHighlight from 'astro-nosferatu/components/TextHighlight.astro';
+import DarkModeSwitch from '@/components/DarkModeSwitch.astro';
+
+A highlighted phrase built on the native `<strong>` element. The phrase keeps the element's emphasis and takes a palette background and text color.
+
+Every component is built for both light and dark color schemes. Switch the site's theme to see this one in each:
+
+<DarkModeSwitch />
+
+## Usage
+
+```astro title=".astro" frame="terminal"
+---
+import TextHighlight from 'astro-nosferatu/components/TextHighlight.astro';
+---
+
+<TextHighlight>A highlighted phrase</TextHighlight>
+```
+
+<div class="not-content demo">
+	<TextHighlight>A highlighted phrase</TextHighlight>
+</div>
+
+## Color variants
+
+You can change the color theme of the component with the `color` prop. If you don't pass it the fallback will be the default grey palette.
+
+```astro title=".astro" frame="terminal"
+<TextHighlight>Highlight</TextHighlight>
+<TextHighlight color="blue">Highlight</TextHighlight>
+<TextHighlight color="cyan">Highlight</TextHighlight>
+<TextHighlight color="green">Highlight</TextHighlight>
+<TextHighlight color="grey">Highlight</TextHighlight>
+<TextHighlight color="orange">Highlight</TextHighlight>
+<TextHighlight color="pink">Highlight</TextHighlight>
+<TextHighlight color="purple">Highlight</TextHighlight>
+<TextHighlight color="red">Highlight</TextHighlight>
+<TextHighlight color="yellow">Highlight</TextHighlight>
+```
+
+<div class="not-content demo">
+	<TextHighlight>Highlight</TextHighlight>
+	<TextHighlight color="blue">Highlight</TextHighlight>
+	<TextHighlight color="cyan">Highlight</TextHighlight>
+	<TextHighlight color="green">Highlight</TextHighlight>
+	<TextHighlight color="grey">Highlight</TextHighlight>
+	<TextHighlight color="orange">Highlight</TextHighlight>
+	<TextHighlight color="pink">Highlight</TextHighlight>
+	<TextHighlight color="purple">Highlight</TextHighlight>
+	<TextHighlight color="red">Highlight</TextHighlight>
+	<TextHighlight color="yellow">Highlight</TextHighlight>
+</div>
+
+## Props
+
+| Prop    | Type                                                                                           | Required | Default      |
+| ------- | ---------------------------------------------------------------------------------------------- | -------- | ------------ |
+| `color` | `'blue' \| 'cyan' \| 'green' \| 'grey' \| 'orange' \| 'pink' \| 'purple' \| 'red' \| 'yellow'` | No       | grey (unset) |
+
+Every other `<strong>` attribute passes through to the element. The default slot is the phrase.
+
+## CSS Variables
+
+The component declares no `--nf-*` custom properties and offers no theming hook of its own. Re-theme it through `color`, through a class of your own, or by overriding the palette tokens it reads.
+
+### Theming
+
+Set the colors in a class from a global stylesheet and pass it to the component.
+
+```css title=".css" frame="terminal"
+.themed-highlight {
+	background-color: light-dark(var(--nf-purple-l-40), var(--nf-purple-d-50));
+	color: light-dark(var(--nf-purple-l-80), var(--nf-purple-d-90));
+}
+```
+
+```astro title=".astro" frame="terminal"
+<TextHighlight class="themed-highlight">Themed</TextHighlight>
+```
+
+<div class="not-content demo">
+	<TextHighlight class="themed-highlight">Themed</TextHighlight>
+</div>
+
+<style>{`
+	.demo {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 1.5rem;
+		margin-block: 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+	}
+
+	.themed-highlight {
+		background-color: light-dark(var(--nf-purple-l-40), var(--nf-purple-d-50));
+		color: light-dark(var(--nf-purple-l-80), var(--nf-purple-d-90));
+	}
+`}</style>

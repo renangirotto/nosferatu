@@ -1,0 +1,164 @@
+---
+title: Figure
+description: An image with an optional caption, sized to the reading column.
+---
+
+import Figure from 'astro-nosferatu/components/Figure.astro';
+import DarkModeSwitch from '@/components/DarkModeSwitch.astro';
+
+A figure built on the native `<figure>` element: it holds the image you write and, optionally, a caption under it.
+
+Every component is built for both light and dark color schemes. Switch the site's theme to see this one in each:
+
+<DarkModeSwitch />
+
+## Usage
+
+Pass the image as the component's content and the caption as `caption`.
+
+```astro title=".astro" frame="terminal"
+---
+import Figure from 'astro-nosferatu/components/Figure.astro';
+---
+
+<Figure caption="A bat in flight">
+	<img
+		src="https://placehold.co/1200x600"
+		alt="A bat in flight"
+		width="1200"
+		height="600"
+		loading="lazy"
+	/>
+</Figure>
+```
+
+<div class="not-content demo demo--stack">
+	<Figure caption="A bat in flight">
+		<img
+			src="https://placehold.co/1200x600"
+			alt="A bat in flight"
+			width="1200"
+			height="600"
+			loading="lazy"
+		/>
+	</Figure>
+</div>
+
+## Sizes
+
+`size` is `full`, the default, or `medium`, which stops at 560px and is centred in the column.
+
+```astro title=".astro" frame="terminal"
+<Figure caption="Full width">
+	<img src="https://placehold.co/1200x600" alt="A wide placeholder" width="1200" height="600" />
+</Figure>
+
+<Figure size="medium" caption="Medium width">
+	<img src="https://placehold.co/900x450" alt="A wide placeholder" width="900" height="450" />
+</Figure>
+```
+
+<div class="not-content demo demo--stack">
+	<Figure caption="Full width">
+		<img src="https://placehold.co/1200x600" alt="A wide placeholder" width="1200" height="600" />
+	</Figure>
+	<Figure size="medium" caption="Medium width">
+		<img src="https://placehold.co/900x450" alt="A wide placeholder" width="900" height="450" />
+	</Figure>
+</div>
+
+## Captions
+
+`caption` is optional plain text, rendered under the image in a `<figcaption>`. Leave it out for an image that needs no caption.
+
+```astro title=".astro" frame="terminal"
+<Figure>
+	<img src="https://placehold.co/1200x600" alt="A bat in flight" width="1200" height="600" />
+</Figure>
+```
+
+<div class="not-content demo demo--stack">
+	<Figure>
+		<img src="https://placehold.co/1200x600" alt="A bat in flight" width="1200" height="600" />
+	</Figure>
+</div>
+
+The image is your own markup, so its `alt` is too: the component neither adds nor checks one. An empty `alt` marks a decorative image.
+
+```astro title=".astro" frame="terminal"
+<Figure>
+	<img src="https://placehold.co/1200x600" alt="" width="1200" height="600" />
+</Figure>
+```
+
+<div class="not-content demo demo--stack">
+	<Figure>
+		<img src="https://placehold.co/1200x600" alt="" width="1200" height="600" />
+	</Figure>
+</div>
+
+## Props
+
+| Prop      | Type                 | Required | Default  |
+| --------- | -------------------- | -------- | -------- |
+| `caption` | `string`             | No       | —        |
+| `size`    | `'full' \| 'medium'` | No       | `'full'` |
+
+Every other `<figure>` attribute passes through to the element. The default slot holds the `<img>`, so every image attribute — `src`, `alt`, `srcset`, `loading`, `width`, `height` — is written on that tag, where it stays.
+
+## CSS Variables
+
+| Variable                             | Description                        |
+| ------------------------------------ | ---------------------------------- |
+| `--nf-figure-medium-max-inline-size` | Maximum width of a `medium` figure |
+| `--nf-figure-caption-font-size`      | Font size of the caption           |
+| `--nf-figure-caption-color`          | Text color of the caption          |
+
+### Theming
+
+Set the variables in a class from a global stylesheet and pass it to the component.
+
+```css title=".css" frame="terminal"
+.themed-figure {
+	--nf-figure-medium-max-inline-size: 400px;
+	--nf-figure-caption-font-size: 1rem;
+	--nf-figure-caption-color: light-dark(var(--nf-purple-l-40), var(--nf-purple-d-30));
+}
+```
+
+```astro title=".astro" frame="terminal"
+<Figure class="themed-figure" size="medium" caption="A themed caption">
+	<img src="https://placehold.co/900x450" alt="A bat in flight" width="900" height="450" />
+</Figure>
+```
+
+<div class="not-content demo demo--stack">
+	<Figure class="themed-figure" size="medium" caption="A themed caption">
+		<img src="https://placehold.co/900x450" alt="A bat in flight" width="900" height="450" />
+	</Figure>
+</div>
+
+<style>{`
+	.demo {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 1.5rem;
+		margin-block: 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+	}
+
+	.demo--stack {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.themed-figure {
+		--nf-figure-medium-max-inline-size: 400px;
+		--nf-figure-caption-font-size: 1rem;
+		--nf-figure-caption-color: light-dark(var(--nf-purple-l-40), var(--nf-purple-d-30));
+	}
+`}</style>
