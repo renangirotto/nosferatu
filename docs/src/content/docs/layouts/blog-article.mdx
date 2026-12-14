@@ -94,7 +94,7 @@ In a real build you will also see Astro's own scope on these elements (an `astro
 
 ## Styling
 
-The layout styles three things: the **width** of the article, the **font** its prose and code are set in, and the **date line** — its size, its color and the space below it. It sets no font size for the headings and paragraphs — they take the library's global [type scale](../../styles/#typography), the same as everywhere else on the page — and it adds no spacing or color anywhere else.
+The layout styles three things: the **width** of the article, the **font** its prose and code are set in, and the **date line** — its size, its color and the space below it. It sets no font size for the headings and paragraphs — they take the library's global [type scale](../../typography/), the same as everywhere else on the page — and it adds no spacing or color anywhere else.
 
 ### The article's width
 
@@ -117,11 +117,11 @@ The cap is therefore [`--nf-container-small-size`](../../styles/#container), `85
 
 ### The article's fonts
 
-| Elements                   | Property                                    | Default                                                                 |
-| -------------------------- | ------------------------------------------- | ----------------------------------------------------------------------- |
-| `p`, `strong`, `span`, `a` | `--nf-layout-blog-article-font-family`      | [`--nf-font-family-blog-post`](../../styles/#fonts) — Plus Jakarta Sans |
-| `p`                        | `--nf-layout-blog-article-font-weight`      | [`--nf-font-weight`](../../styles/#fonts) — `400`                       |
-| `code`, `pre`              | `--nf-layout-blog-article-font-family-code` | [`--nf-font-family-code-blog-post`](../../styles/#fonts) — Geist Mono   |
+| Elements                   | Property                                    | Default                                                               |
+| -------------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
+| `p`, `strong`, `span`, `a` | `--nf-layout-blog-article-font-family`      | [`--nf-font-family-blog-post`](../../typography/) — Plus Jakarta Sans |
+| `p`                        | `--nf-layout-blog-article-font-weight`      | [`--nf-font-weight`](../../typography/) — `400`                       |
+| `code`, `pre`              | `--nf-layout-blog-article-font-family-code` | [`--nf-font-family-code-blog-post`](../../typography/) — Geist Mono   |
 
 Four details are deliberate:
 
@@ -132,7 +132,9 @@ Four details are deliberate:
 
 All of this applies to the markup you pass into the default slot just as much as to the heading and description the layout renders itself — the rules are rooted at `.nf-layout-blog-article`, and the body of an article _is_ slot content. Nothing outside that root is touched.
 
-As everywhere else in the library, the fonts are **named, not loaded**: install the [Fontsource packages](../../styles/#opting-in) to get them, or let each stack fall through to a system font.
+The library ships no font file, and this layout does the asking for you: it renders a `Font` for each of the three families you declared in [your Astro font configuration](../../typography/), so an article needs no import and no font markup of its own. Declare them once under `--nf-font-family`, `--nf-font-family-blog-post` and `--nf-font-family-code-blog-post` and every article picks them up.
+
+Declare none and each stack falls through to a system font: the page carries no `@font-face` rule, requests no font file, and renders as it did before the fonts existed.
 
 ```css
 /* A serif article on an otherwise sans-serif site */
@@ -189,5 +191,5 @@ The article's width now comes from the [Container](../../components/container/) 
 :::caution[The layout no longer has its own type scale]
 Earlier versions sized `h1`–`h4` and `p` from a separate fluid scale. It is gone: these properties no longer have any effect, so remove any override of them — `--nf-layout-blog-article-viewport-min`, `-viewport-max`, `-viewport-progress`, `-font-size-base`, `-type-scale-min`, `-type-scale-max`, `-type-scale`, `-font-size-h1`, `-font-size-h2`, `-font-size-h3`, `-font-size-h4` and `-font-size-p`.
 
-Text in the article now follows the global [`--nf-typography-*`](../../styles/#typography) scale, so headings render slightly larger than before. The global scale does not size `h4`, so an `h4` in an article now has the browser's default size. If the article should differ from the rest of the page, write an unlayered rule scoped to it, such as `.nf-layout-blog-article h4 { font-size: 1.5rem; }`.
+Text in the article now follows the global [`--nf-typography-*`](../../typography/) scale, so headings render slightly larger than before. The global scale does not size `h4`, so an `h4` in an article now has the browser's default size. If the article should differ from the rest of the page, write an unlayered rule scoped to it, such as `.nf-layout-blog-article h4 { font-size: 1.5rem; }`.
 :::

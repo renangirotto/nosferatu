@@ -3,6 +3,7 @@
  * A layout renders the whole document, so it takes no native attributes and
  * merges no consumer class: the markup below is the contract.
  */
+import { Font, fontData } from "astro:assets";
 import BaseHtml from "../html/BaseHtml.astro";
 import BaseHead from "../html/BaseHead.astro";
 import Container from "../components/Container.astro";
@@ -16,6 +17,21 @@ interface Props {
 }
 
 const { title, description, date, lang = "en", imageSocialMedia } = Astro.props;
+
+/*
+ * The fonts are the consumer's to configure, and Astro's font configuration is
+ * where they do it: the build records a family for each `cssVariable` it was
+ * given and `Font` throws for a name it does not know. So the layout asks the
+ * same data `Font` reads and renders a family only when it is there, leaving a
+ * project that configured nothing with the system stacks and no font markup.
+ */
+type FontCssVariable = import("astro:assets").CssVariable;
+
+const requestedFonts = [
+	{ cssVariable: "--nf-font-family", preload: true },
+	{ cssVariable: "--nf-font-family-blog-post", preload: true },
+	{ cssVariable: "--nf-font-family-code-blog-post", preload: false },
+].filter(({ cssVariable }) => cssVariable in fontData);
 
 /* A static build formats once, in UTC: the build machine's zone must not
  * decide which calendar day the reader sees. */
@@ -34,21 +50,29 @@ const dateLabel = date
 		title={title}
 		description={description}
 		imageSocialMedia={imageSocialMedia}
-	/>
+	>
+		{requestedFonts.map(({ cssVariable, preload }) => (
+			<Font cssVariable={cssVariable as FontCssVariable} preload={preload} />
+		))}
+	</BaseHead>
+	<slot name="before-main" />
 	<main class="nf-layout-blog-article">
 		<Container>
 			<article class="nf-layout-blog-article-content">
 				<h1>{title}</h1>
 				{description && <p>{description}</p>}
 				{date && (
-					<time class="nf-layout-blog-article-date" datetime={dateTime}>
-						{dateLabel}
-					</time>
+					<p>
+						<time class="nf-layout-blog-article-date" datetime={dateTime}>
+							{dateLabel}
+						</time>
+					</p>
 				)}
-				<slot />
+				<slot name="content" />
 			</article>
 		</Container>
 	</main>
+	<slot name="after-main" />
 </BaseHtml>
 
 <style>

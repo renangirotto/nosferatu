@@ -1,0 +1,248 @@
+---
+title: Typography
+description: The library's three typefaces, how to load them, and the fluid type scale that sizes your text.
+---
+
+`typography.css` is the one library stylesheet besides the reset that styles your own markup. It sets `font-size` on `h1`, `h2`, `h3` and `p` from a scale that interpolates with the viewport, and it gives `body` a font family and weight that everything else inherits:
+
+```astro
+---
+import 'astro-nosferatu/styles/typography.css';
+---
+```
+
+It sizes nothing else. `a` is deliberately left out, so a link inside a heading renders at the heading's size instead of shrinking to body size; `h4`, `h5` and `h6` keep the browser's sizes; lists, blockquotes and code are untouched. It sets no color, line-height or margin on anything.
+
+## The three fonts
+
+The library names three typefaces, each with a job:
+
+| Property                          | Family            | Stack it ships                                                                                                | Where it applies                                                             |
+| --------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `--nf-font-family`                | Outfit            | `'Outfit Variable', 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`                       | `body` — the whole page, by inheritance                                      |
+| `--nf-font-family-blog-post`      | Plus Jakarta Sans | `'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif` | `p`, `strong`, `span` and `a` inside [BlogArticle](../layouts/blog-article/) |
+| `--nf-font-family-code-blog-post` | Geist Mono        | `'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace`                    | `code` and `pre` inside [BlogArticle](../layouts/blog-article/)              |
+| `--nf-font-weight`                | —                 | `400`                                                                                                         | `body`, and `BlogArticle`'s paragraphs                                       |
+
+All four are declared on `:root` by `typography.css`. The library ships no font file, declares no `@font-face` and requests nothing from a font host: the families are **named here and loaded by you**, and every stack ends in a system font, so a page with no font configured renders exactly as it would without this feature.
+
+:::caution[Names, not downloads]
+Nothing breaks when no font is available. Each stack falls through to the system font it ends with — no failed request, no error, no layout shift beyond the browser's own metrics.
+:::
+
+## Loading the fonts
+
+You have two routes. Both end with the same three family properties holding a real typeface; pick one, not both.
+
+### With Astro's font configuration
+
+The route this site uses. Declare the three families in `astro.config.mjs`, with `cssVariable` set to **exactly** the library's property names, and Astro fetches the files at build time, self-hosts them under `/_astro/fonts/`, writes the `@font-face` rules and an unlayered `:root` for each, and generates a metric-matched fallback family so the swap does not shift your layout:
+
+```js
+// astro.config.mjs
+import { defineConfig, fontProviders } from "astro/config";
+
+export default defineConfig({
+	fonts: [
+		{
+			provider: fontProviders.fontsource(),
+			name: "Outfit Variable",
+			cssVariable: "--nf-font-family",
+			weights: ["100 900"],
+			styles: ["normal"],
+			subsets: ["latin"],
+			fallbacks: ["system-ui", "sans-serif"],
+		},
+		{
+			provider: fontProviders.fontsource(),
+			name: "Plus Jakarta Sans Variable",
+			cssVariable: "--nf-font-family-blog-post",
+			weights: ["200 800"],
+			styles: ["normal", "italic"],
+			subsets: ["latin"],
+			fallbacks: ["system-ui", "sans-serif"],
+		},
+		{
+			provider: fontProviders.fontsource(),
+			name: "Geist Mono Variable",
+			cssVariable: "--nf-font-family-code-blog-post",
+			weights: ["100 900"],
+			styles: ["normal"],
+			subsets: ["latin"],
+			fallbacks: ["ui-monospace", "monospace"],
+		},
+	],
+});
+```
+
+Three details are worth keeping:
+
+- **The weight ranges cover what the library uses.** `Button` and `Accordion` set `600`, and `strong` renders heavier than the prose around it; a single `400` would render those at the wrong weight.
+- **Plus Jakarta Sans is requested with italic.** Emphasis in article prose and a [`Figure`](../components/figure/) caption are italic, and the article font is the one that reaches them.
+- **Each `fallbacks` list ends in a generic family**, which is what lets Astro generate the metric-matched fallback instead of leaving the browser to invent one.
+
+The variable font names the packages publish work as-is: Astro's Fontsource provider retries a family name with the `Variable` suffix stripped, so `'Outfit Variable'` and `'Outfit'` both resolve.
+
+### With BlogArticle
+
+[`BlogArticle`](../layouts/blog-article/) asks for these families for you. The layout renders Astro's `Font` for each of the three names above that your configuration declares, preloading the general and article families, so a page built from it needs no font markup and no import of its own:
+
+```astro
+---
+import BlogArticle from 'astro-nosferatu/layouts/BlogArticle.astro';
+---
+
+<BlogArticle title="A post">
+	<p>This paragraph renders in Plus Jakarta Sans.</p>
+</BlogArticle>
+```
+
+A family you did not declare is simply not requested: the layout checks the names against what your build produced, so an article page in a project with no font configuration carries no `@font-face` rule and no font request.
+
+### In your own document
+
+If you render your own `<head>`, or you use [`BaseHtml`](../html/base-html/) and [`BaseHead`](../html/base-head/), render the components yourself. `BaseHead` ends in a slot rendered inside `<head>`, which is where they belong:
+
+```astro
+---
+import BaseHtml from 'astro-nosferatu/html/BaseHtml.astro';
+import BaseHead from 'astro-nosferatu/html/BaseHead.astro';
+import { Font } from 'astro:assets';
+---
+
+<BaseHtml lang="en">
+	<BaseHead slot="head" title="A page">
+		<Font cssVariable="--nf-font-family" preload />
+		<Font cssVariable="--nf-font-family-blog-post" preload />
+		<Font cssVariable="--nf-font-family-code-blog-post" />
+	</BaseHead>
+	<p>Content</p>
+</BaseHtml>
+```
+
+Render only the families you declared — `Font` raises an error for a name your configuration does not know. Render them in a [Starlight](https://starlight.astro.build/) project through a `Head` component override, because Starlight owns `<head>` and its own `Head` has no slot.
+
+### With the Fontsource packages
+
+If you would rather own the files as a dependency, the packages are declared as optional peer dependencies, so nothing is installed until you ask:
+
+```sh
+npm install @fontsource-variable/outfit @fontsource-variable/plus-jakarta-sans @fontsource-variable/geist-mono
+```
+
+```astro
+---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/geist-mono';
+import 'astro-nosferatu/styles/index.css';
+---
+```
+
+Each stack names the variable family first and the static one second, so `@fontsource/outfit` works as well as `@fontsource-variable/outfit`; the variable build wins when both are present. This route gives you no control over subsets, adds no preload link and no metric-matched fallback — the font simply swaps in when it arrives.
+
+Note that the two routes add up: importing the packages **and** configuring the same families gets you two sets of `@font-face` rules for the same family. Choose one.
+
+## Using your own font
+
+Override the property in unlayered CSS — there is no element rule to rewrite:
+
+```css
+/* your stylesheet, unlayered */
+:root {
+	--nf-font-family: 'Inter Variable', system-ui, sans-serif;
+}
+```
+
+`--nf-font-family` is the only property for the page's general text: `body` takes it, everything inside inherits it, and the library's own components read it directly, so one override moves the whole page.
+
+:::caution[An unlayered `:root` from your build wins]
+When you configure a family with `cssVariable: '--nf-font-family'`, your Astro build writes that family to `:root` **unlayered**, which is what lets it beat the library's layered default without any specificity. The flip side: if you also set `--nf-font-family` in your own unlayered CSS, both rules have the same weight and the later one wins. Keep the substitution in one place — either your font configuration or your stylesheet.
+:::
+
+To keep the library's fonts but replace only one, set that one property (`--nf-font-family-blog-post`, for example) and leave the others to the configuration.
+
+## The type scale
+
+Every input is a custom property on `:root`, so you retune the scale by overriding one:
+
+| Property                            | Default                            |
+| ----------------------------------- | ---------------------------------- |
+| `--nf-typography-viewport-min`      | `560px`                            |
+| `--nf-typography-viewport-max`      | `1088px`                           |
+| `--nf-typography-viewport-progress` | `progress(100svw, …-min, …-max)`   |
+| `--nf-typography-font-size-h1-min`  | `3rem`                             |
+| `--nf-typography-font-size-h1-max`  | `3.5rem`                           |
+| `--nf-typography-font-size-h1`      | interpolated between the two above |
+| `--nf-typography-font-size-h2-min`  | `2.5rem`                           |
+| `--nf-typography-font-size-h2-max`  | `3rem`                             |
+| `--nf-typography-font-size-h2`      | interpolated between the two above |
+| `--nf-typography-font-size-h3-min`  | `2rem`                             |
+| `--nf-typography-font-size-h3-max`  | `2.5rem`                           |
+| `--nf-typography-font-size-h3`      | interpolated between the two above |
+| `--nf-typography-font-size-p-min`   | `1rem`                             |
+| `--nf-typography-font-size-p-max`   | `1.125rem`                         |
+| `--nf-typography-font-size-p`       | interpolated between the two above |
+
+### Retuning the scale
+
+```css
+/* your stylesheet, unlayered */
+:root {
+	--nf-typography-font-size-h1-max: 5rem;
+	--nf-typography-viewport-max: 1440px;
+}
+```
+
+An unlayered rule beats the library's layer whatever its specificity, so you never need `!important` — you can also just size an element yourself:
+
+```css
+h1 {
+	font-size: 2rem;
+}
+```
+
+### The bounds are real limits
+
+Each element reaches its minimum at `--nf-typography-viewport-min` and its maximum at `--nf-typography-viewport-max`, and **holds** there outside that range — `progress()` clamps its own result to `0`–`1`, so the library wraps it in nothing:
+
+| Viewport | `h1`            | `p`               |
+| -------- | --------------- | ----------------- |
+| `320px`  | 48px (`3rem`)   | 16px (`1rem`)     |
+| `560px`  | 48px (`3rem`)   | 16px (`1rem`)     |
+| `800px`  | 51.64px         | 16.91px           |
+| `1088px` | 56px (`3.5rem`) | 18px (`1.125rem`) |
+| `2560px` | 56px (`3.5rem`) | 18px (`1.125rem`) |
+
+To opt one element out of the scale entirely, set its resolved property to a constant. It then renders at that size at every width, inside the range as well as outside:
+
+```css
+:root {
+	--nf-typography-font-size-p: 1.125rem;
+}
+```
+
+[**See it live →**](../examples/typography/) — a standalone page that loads the library's styles and nothing else, reporting the viewport width, each element's computed size as you resize, and the computed font of `body`.
+
+:::caution[The scale is progressive enhancement]
+It relies on the CSS [`progress()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/progress) function. The element rules sit behind an `@supports` check, so a browser without `progress()` keeps its own heading and paragraph sizes with the hierarchy intact — rather than collapsing every heading to body size, which is what would happen unguarded. Do not depend on an exact rendered size.
+:::
+
+:::note[Why the headings on this page are not fluid]
+These docs are a Starlight site, and Starlight declares its own cascade layers _after_ importing the library. Later-declared layers win, so Starlight's heading rules outrank `nosferatu.typography` here — only the paragraphs on this page are sized by the scale. That is ordinary layer precedence rather than a defect, and it is why the demo lives on [its own page](../examples/typography/). The same happens in your project if you declare layers after loading `index.css`.
+:::
+
+## Opting out
+
+Both features — the scale and the font properties — arrive with `typography.css`, which `index.css` includes. Import the other two files individually to get everything else and keep your own text styling:
+
+```astro
+---
+import 'astro-nosferatu/styles/tokens.css';
+import 'astro-nosferatu/styles/reset.css';
+---
+```
+
+Remember that files imported on their own are **not** layered, so your own CSS no longer automatically wins over the reset. To drop the library's fonts but keep its sizing, leave `index.css` in place and set the three family properties to your own stacks; to drop both, skip `typography.css` as above.
+
+The token groups behind everything else — the palette, shadows, spacing and radii — are documented on [Styles](../styles/).

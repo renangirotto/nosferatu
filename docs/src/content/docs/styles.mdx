@@ -15,22 +15,22 @@ import 'astro-nosferatu/styles/index.css';
 
 It includes, in order:
 
-| File                      | What it contains                                                                                                                                              |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tokens.css`              | Every token the library publishes, as four imports — it declares nothing itself                                                                               |
-| `colors/index.css`        | The color palette, which is a folder: it imports the two files below and declares nothing itself                                                              |
-| `colors/colors-dark.css`  | Every `-d-` token on `:root` — the dark-mode scale, opaque and 25% opacity                                                                                    |
-| `colors/colors-light.css` | Every `-l-` token on `:root` — the light-mode scale, opaque and 25% opacity                                                                                   |
-| `shadows.css`             | `--nf-shadow-*` box-shadow values on `:root`, one per palette color, plus `--nf-shadow-depth`                                                                 |
-| `spacings.css`            | `--nf-spacing-*` on `:root` — the spacing scale, in `px`                                                                                                      |
-| `borders.css`             | `--nf-border-radius-*` on `:root` — the corner radii, in `px`                                                                                                 |
-| `generic.css`             | `--nf-container-*-size` on `:root` — general-purpose container widths, in `px`                                                                                |
-| `reset.css`               | box-sizing, margin reset, `color-scheme`, `100dvh` body container, media and form-control defaults, text wrapping                                             |
-| `typography.css`          | `--nf-typography-*` and `--nf-font-*` custom properties on `:root`, a fluid `font-size` on `h1`, `h2`, `h3` and `p`, and the font family and weight of `body` |
+| File                               | What it contains                                                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokens.css`                       | Every token the library publishes, as four imports — it declares nothing itself                                                                               |
+| `colors/index.css`                 | The color palette, which is a folder: it imports the two files below and declares nothing itself                                                              |
+| `colors/colors-dark.css`           | Every `-d-` token on `:root` — the dark-mode scale, opaque and 25% opacity                                                                                    |
+| `colors/colors-light.css`          | Every `-l-` token on `:root` — the light-mode scale, opaque and 25% opacity                                                                                   |
+| `shadows.css`                      | `--nf-shadow-*` box-shadow values on `:root`, one per palette color, plus `--nf-shadow-depth`                                                                 |
+| `spacings.css`                     | `--nf-spacing-*` on `:root` — the spacing scale, in `px`                                                                                                      |
+| `borders.css`                      | `--nf-border-radius-*` on `:root` — the corner radii, in `px`                                                                                                 |
+| `generic.css`                      | `--nf-container-*-size` on `:root` — general-purpose container widths, in `px`                                                                                |
+| `reset.css`                        | box-sizing, margin reset, `color-scheme`, `100dvh` body container, media and form-control defaults, text wrapping                                             |
+| [`typography.css`](../typography/) | `--nf-typography-*` and `--nf-font-*` custom properties on `:root`, a fluid `font-size` on `h1`, `h2`, `h3` and `p`, and the font family and weight of `body` |
 
 `tokens.css` is the aggregate: importing it is the same as importing `colors/index.css`, `shadows.css`, `spacings.css` and `borders.css`, and it declares no property of its own. The typographic properties are **not** part of it — `--nf-font-family`, `--nf-font-weight` and the `--nf-typography-*` scale come with `typography.css`, which also owns the element rules that use them. Nor is `generic.css`: `index.css` imports it separately, into the same `nosferatu.tokens` layer.
 
-`typography.css` is the only file besides the reset that touches your own elements: loading `index.css` sizes your `h1`, `h2`, `h3` and `p`, and sets the font family and weight of your `body`, which everything else inherits. It sizes nothing else — `a`, `h4`–`h6`, lists, blockquotes and code keep the browser's own sizes — and it sets no color, line-height or margin on anything. See [Typography](#typography) for the full property list, [Fonts](#fonts) for the three typefaces, and both for how to opt out.
+`typography.css` is the only file besides the reset that touches your own elements: loading `index.css` sizes your `h1`, `h2`, `h3` and `p`, and sets the font family and weight of your `body`, which everything else inherits. It sizes nothing else — `a`, `h4`–`h6`, lists, blockquotes and code keep the browser's own sizes — and it sets no color, line-height or margin on anything. See [Typography](../typography/) for the three typefaces, the type scale and how to opt out of either.
 
 ## Cascade layers
 
@@ -123,9 +123,9 @@ No token was renamed or revalued, so nothing else in your CSS changes. If you lo
 
 The new values are `px` where the old ones were `rem`. They are the same size at the default root font size and differ if you changed it; override a step to get a scaling value back.
 
-The font tokens are gone too. `--nf-font-body` and `--nf-font-heading` were `--nf-font-family` with a fallback, and `--nf-font-mono` was `--nf-font-family-code-blog-post` with one — use those two properties, which come from `typography.css` and are still [the single place to substitute a font](#fonts). The rest have no replacement; write the value they held:
+The font tokens are gone too. `--nf-font-body` and `--nf-font-heading` were `--nf-font-family` with a fallback, and `--nf-font-mono` was `--nf-font-family-code-blog-post` with one — use those two properties, which come from `typography.css` and are still [the single place to substitute a font](../typography/). The rest have no replacement; write the value they held:
 
-- `--nf-font-size-sm`, `-md`, `-lg`, `-xl`, `-2xl`, `-3xl` → `0.875rem`, `1rem`, `1.25rem`, `1.5rem`, `2rem`, `2.5rem`, or the fluid [`--nf-typography-font-size-*`](#typography) properties for document text
+- `--nf-font-size-sm`, `-md`, `-lg`, `-xl`, `-2xl`, `-3xl` → `0.875rem`, `1rem`, `1.25rem`, `1.5rem`, `2rem`, `2.5rem`, or the fluid [`--nf-typography-font-size-*`](../typography/) properties for document text
 - `--nf-font-weight-normal`, `-medium`, `-bold` → `400`, `500`, `700`
 - `--nf-line-height-body`, `--nf-line-height-heading` → `1.6`, `1.2`
 
@@ -136,14 +136,14 @@ Finally, the `nosferatu.colors` and `nosferatu.shadows` layers no longer exist. 
 
 Every value the library uses is a custom property prefixed with `--nf-`, and every one of them is grouped in the stylesheet that defines it:
 
-| Group         | File               | Tokens                                                                                                          |
-| ------------- | ------------------ | --------------------------------------------------------------------------------------------------------------- |
-| Spacing       | `spacings.css`     | `--nf-spacing-*`, [below](#spacing)                                                                             |
-| Border radius | `borders.css`      | `--nf-border-radius-*`, [below](#border-radius)                                                                 |
-| Container     | `generic.css`      | `--nf-container-*`, [below](#container)                                                                         |
-| Color         | `colors/index.css` | `--nf-<hue>-<d\|l>-<step>`, see [Colors](#colors)                                                               |
-| Shadow        | `shadows.css`      | `--nf-shadow-*`, see [Shadows](#shadows)                                                                        |
-| Typography    | `typography.css`   | `--nf-font-family*`, `--nf-font-weight`, `--nf-typography-*`, see [Typography](#typography) and [Fonts](#fonts) |
+| Group         | File               | Tokens                                                                                         |
+| ------------- | ------------------ | ---------------------------------------------------------------------------------------------- |
+| Spacing       | `spacings.css`     | `--nf-spacing-*`, [below](#spacing)                                                            |
+| Border radius | `borders.css`      | `--nf-border-radius-*`, [below](#border-radius)                                                |
+| Container     | `generic.css`      | `--nf-container-*`, [below](#container)                                                        |
+| Color         | `colors/index.css` | `--nf-<hue>-<d\|l>-<step>`, see [Colors](#colors)                                              |
+| Shadow        | `shadows.css`      | `--nf-shadow-*`, see [Shadows](#shadows)                                                       |
+| Typography    | `typography.css`   | `--nf-font-family*`, `--nf-font-weight`, `--nf-typography-*`, see [Typography](../typography/) |
 
 ### Spacing
 
@@ -352,149 +352,9 @@ Use `--nf-shadow-depth` when the shadow's color is decided somewhere else — in
 These are plain custom properties, not a function: the color is baked into the name. When CSS custom functions are available everywhere, this file collapses into one function without changing a single call site.
 :::
 
-## Typography
-
-`typography.css` sizes `h1`, `h2`, `h3` and `p` with a type scale that interpolates with the viewport, so text grows as the window widens instead of stepping at breakpoints:
-
-```astro
----
-import 'astro-nosferatu/styles/typography.css';
----
-```
-
-It is the one library stylesheet besides the reset that styles your own markup. On those four elements it sets `font-size` and nothing else — no color, line-height or margin — and it additionally sets the font family and weight of `body`, which is covered under [Fonts](#fonts) below. `a` is deliberately left out of the scale, so a link inside a heading renders at the heading's size instead of shrinking to body size. `h4`, `h5` and `h6` are left alone too.
-
-[**See it live →**](../examples/typography/) — a standalone page that loads the library's styles and nothing else, reporting the viewport width, each element's computed size as you resize, and the computed font of `body`.
-
-### Properties
-
-Every input is a custom property on `:root`, so you retune the scale by overriding one:
-
-| Property                            | Default                            |
-| ----------------------------------- | ---------------------------------- |
-| `--nf-typography-viewport-min`      | `560px`                            |
-| `--nf-typography-viewport-max`      | `1088px`                           |
-| `--nf-typography-viewport-progress` | `progress(100svw, …-min, …-max)`   |
-| `--nf-typography-font-size-h1-min`  | `3rem`                             |
-| `--nf-typography-font-size-h1-max`  | `3.5rem`                           |
-| `--nf-typography-font-size-h1`      | interpolated between the two above |
-| `--nf-typography-font-size-h2-min`  | `2.5rem`                           |
-| `--nf-typography-font-size-h2-max`  | `3rem`                             |
-| `--nf-typography-font-size-h2`      | interpolated between the two above |
-| `--nf-typography-font-size-h3-min`  | `2rem`                             |
-| `--nf-typography-font-size-h3-max`  | `2.5rem`                           |
-| `--nf-typography-font-size-h3`      | interpolated between the two above |
-| `--nf-typography-font-size-p-min`   | `1rem`                             |
-| `--nf-typography-font-size-p-max`   | `1.125rem`                         |
-| `--nf-typography-font-size-p`       | interpolated between the two above |
-
-```css
-/* your stylesheet, unlayered */
-:root {
-	--nf-typography-font-size-h1-max: 5rem;
-	--nf-typography-viewport-max: 1440px;
-}
-```
-
-An unlayered rule beats the library's layer whatever its specificity, so you never need `!important` — you can also just size an element yourself:
-
-```css
-h1 {
-	font-size: 2rem;
-}
-```
-
-### The bounds are real limits
-
-Each element reaches its minimum at `--nf-typography-viewport-min` and its maximum at `--nf-typography-viewport-max`, and **holds** there outside that range — `progress()` clamps its own result to `0`–`1`, so the library wraps it in nothing:
-
-| Viewport | `h1`            | `p`               |
-| -------- | --------------- | ----------------- |
-| `320px`  | 48px (`3rem`)   | 16px (`1rem`)     |
-| `560px`  | 48px (`3rem`)   | 16px (`1rem`)     |
-| `800px`  | 51.64px         | 16.91px           |
-| `1088px` | 56px (`3.5rem`) | 18px (`1.125rem`) |
-| `2560px` | 56px (`3.5rem`) | 18px (`1.125rem`) |
-
-To opt one element out of the scale entirely, set its resolved property to a constant. It then renders at that size at every width, inside the range as well as outside:
-
-```css
-:root {
-	--nf-typography-font-size-p: 1.125rem;
-}
-```
-
-### Opting out completely
-
-`typography.css` only arrives with `index.css`, and it carries both the type scale and the [font properties](#fonts). Import the other two files individually to get everything else and keep your own text styling:
-
-```astro
----
-import 'astro-nosferatu/styles/tokens.css';
-import 'astro-nosferatu/styles/reset.css';
----
-```
-
-Remember that files imported on their own are **not** layered, so your own CSS no longer automatically wins over the reset.
-
-:::caution[The scale is progressive enhancement]
-It relies on the CSS [`progress()`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/progress) function. The element rules sit behind an `@supports` check, so a browser without `progress()` keeps its own heading and paragraph sizes with the hierarchy intact — rather than collapsing every heading to body size, which is what would happen unguarded. Do not depend on an exact rendered size.
+:::note[Looking for the fonts or the type scale?]
+They live on [Typography](../typography/): the three families, how to load them, and every `--nf-typography-*` property.
 :::
-
-:::note[Why the headings on this page are not fluid]
-These docs are a Starlight site, and Starlight declares its own cascade layers _after_ importing the library. Later-declared layers win, so Starlight's heading rules outrank `nosferatu.typography` here — only the paragraphs on this page are sized by the scale. That is ordinary layer precedence rather than a defect, and it is why the demo lives on [its own page](../examples/typography/). The same happens in your project if you declare layers after loading `index.css`.
-:::
-
-## Fonts
-
-The library uses three typefaces, each with a job:
-
-| Property                          | Default                                                                                                       | Where it applies                                                             |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
-| `--nf-font-family`                | `'Outfit Variable', 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`                       | `body` — the whole page, by inheritance                                      |
-| `--nf-font-family-blog-post`      | `'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif` | `p`, `strong`, `span` and `a` inside [BlogArticle](../layouts/blog-article/) |
-| `--nf-font-family-code-blog-post` | `'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace`                    | `code` and `pre` inside [BlogArticle](../layouts/blog-article/)              |
-| `--nf-font-weight`                | `400`                                                                                                         | `body`, and `BlogArticle`'s paragraphs                                       |
-
-All four are declared on `:root` by `typography.css`.
-
-:::caution[The library names these fonts. It does not load them.]
-No font file ships in the package, there is no `@font-face` rule anywhere in it, and nothing is ever requested from a font host. **Install nothing and every stack falls through to the system font it ends with** — the same rendering you had before, with no failed request.
-:::
-
-### Opting in
-
-Install the families you want — they are optional peer dependencies, so your package manager never pulls them in by itself — and import them in your project:
-
-```sh
-npm install @fontsource-variable/outfit @fontsource-variable/plus-jakarta-sans @fontsource-variable/geist-mono
-```
-
-```astro
----
-import '@fontsource-variable/outfit';
-import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/geist-mono';
-import 'astro-nosferatu/styles/index.css';
----
-```
-
-Each stack names the variable family first and the static one second, so `@fontsource/outfit` works just as well as `@fontsource-variable/outfit`; the variable build wins when both are installed. This site does exactly the above, which is why you are reading it in Outfit and its code samples in Geist Mono.
-
-### Using your own font
-
-Override the property in unlayered CSS — there is no element rule to rewrite:
-
-```css
-/* your stylesheet, unlayered */
-:root {
-	--nf-font-family: 'Inter Variable', system-ui, sans-serif;
-}
-```
-
-`--nf-font-family` is the only property for the page's general text: `body` takes it, everything inside inherits it, and the library's own components read it directly, so one override moves all three.
-
-To keep the library's sizing but none of its fonts, set the three family properties to your own stacks. To drop both, import `tokens.css` and `reset.css` individually instead of `index.css`, as under [Opting out completely](#opting-out-completely) — the font properties arrive with `typography.css`.
 
 ## Theming
 

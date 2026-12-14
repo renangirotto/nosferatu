@@ -1,0 +1,35 @@
+---
+/*
+ * Starlight renders <head>, and its Head component has no slot, so a page's
+ * font markup can only arrive by overriding the component: this re-renders
+ * Starlight's own head tags and then asks Astro for the same three families the
+ * library's BlogArticle requests. The names are the library's own properties,
+ * which is why the site's theme reads them from `--nf-font-family*` rather than
+ * naming a family. Pages built with BlogArticle get their fonts from the
+ * layout, not from here.
+ *
+ * Like the layout, this only asks for a family the build actually produced:
+ * <Font> raises an error for a name that was never configured, and the site
+ * should still build if someone removes the `fonts` array to check the
+ * unconfigured path.
+ */
+import { Font, fontData } from "astro:assets";
+
+const { head } = Astro.locals.starlightRoute;
+
+type FontCssVariable = import("astro:assets").CssVariable;
+
+const requestedFonts = [
+	{ cssVariable: "--nf-font-family", preload: true },
+	{ cssVariable: "--nf-font-family-blog-post", preload: true },
+	{ cssVariable: "--nf-font-family-code-blog-post", preload: false },
+].filter(({ cssVariable }) => cssVariable in fontData);
+---
+
+{head.map(({ tag: Tag, attrs, content }) => (
+	<Tag {...attrs} set:html={content} />
+))}
+
+{requestedFonts.map(({ cssVariable, preload }) => (
+	<Font cssVariable={cssVariable as FontCssVariable} preload={preload} />
+))}
