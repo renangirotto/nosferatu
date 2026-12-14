@@ -287,21 +287,26 @@ The fluid type scale depends on the CSS `progress()` function, which is not yet 
 
 ### Requirement: Base font families are named, never loaded
 
-The library SHALL name three base font families and one default weight as `:root` custom properties declared in `typography.css`: `--nf-font-family` for the page's general text, `--nf-font-family-blog-post` for article prose, `--nf-font-family-code-blog-post` for code, and `--nf-font-weight`, whose value SHALL be `400`. Each family property SHALL hold a complete font stack whose first entry is the variable-font family name published by the matching Fontsource package, followed by the static family name, followed by the system stack the library used before: `Outfit Variable`, `Outfit` then the system sans stack for `--nf-font-family`; `Plus Jakarta Sans Variable`, `Plus Jakarta Sans` then the same system sans stack for `--nf-font-family-blog-post`; `Geist Mono Variable`, `Geist Mono` then the system monospace stack for `--nf-font-family-code-blog-post`.
+The library SHALL name three base font families and one default weight as `:root` custom properties declared in `typography.css`: `--nf-font-family` for the page's general text, `--nf-font-family-blog-post` for article prose, `--nf-font-family-code-blog-post` for code, and `--nf-font-weight`, whose value SHALL be `400`. Each family property SHALL hold a complete font stack whose first entry is the variable-font family name published by the matching Fontsource package, followed by the static family name, followed by the system stack the library used before: `Outfit Variable`, `Outfit` then the system sans stack for `--nf-font-family`; `Jost Variable`, `Jost` then the same system sans stack for `--nf-font-family-blog-post`; `Geist Mono Variable`, `Geist Mono` then the system monospace stack for `--nf-font-family-code-blog-post`.
 
 The library's stylesheets SHALL NOT load these fonts. No library stylesheet SHALL publish a font file, declare an `@font-face` rule, or request anything from a font host. Obtaining the font files is the consumer's choice: when the consumer loads a matching family — by installing the Fontsource package, by declaring the family to Astro's font configuration, by their own `@font-face`, or because the family is installed locally — text renders in it, and when they do not, every stack falls through to the system font it ends with, with no network request, no layout shift and no error.
 
 The library's layouts MAY hand these same families to the consumer's Astro font configuration, so that a consumer who declares them there gets the fonts without importing a package or writing a rule. That request SHALL be made only for a family the consumer declared, and SHALL leave the stylesheet contract above intact: the properties remain executable defaults with no font file of the library's own, and the `@font-face` rules a configured page receives are produced by the consumer's Astro build from the fonts it resolved.
 
+#### Scenario: The article stack names Jost
+
+- **WHEN** the library's `typography.css` is inspected
+- **THEN** `--nf-font-family-blog-post` begins with `Jost Variable`, then `Jost`, followed by the system sans stack, and no longer names Plus Jakarta Sans
+
 #### Scenario: Fonts opted in
 
-- **WHEN** a consuming Astro project imports `astro-nosferatu/styles/index.css` and also imports `@fontsource-variable/outfit`, `@fontsource-variable/plus-jakarta-sans` and `@fontsource-variable/geist-mono`
-- **THEN** page text renders in Outfit, `BlogArticle` prose in Plus Jakarta Sans and `BlogArticle` code in Geist Mono
+- **WHEN** a consuming Astro project imports `astro-nosferatu/styles/index.css` and also imports `@fontsource-variable/outfit`, `@fontsource-variable/jost` and `@fontsource-variable/geist-mono`
+- **THEN** page text renders in Outfit, `BlogArticle` prose in Jost and `BlogArticle` code in Geist Mono
 
 #### Scenario: Fonts opted in through the Astro font configuration
 
 - **WHEN** a consuming Astro project imports `astro-nosferatu/styles/index.css`, declares the three families to Astro's font configuration against the library's three property names, and builds a page from `BlogArticle`
-- **THEN** page text renders in Outfit, the article's prose in Plus Jakarta Sans and its code in Geist Mono, and the page's own stylesheets declare no `@font-face`
+- **THEN** page text renders in Outfit, the article's prose in Jost and its code in Geist Mono, and the page's own stylesheets declare no `@font-face`
 
 #### Scenario: Fonts not opted in
 
@@ -323,6 +328,7 @@ The library's layouts MAY hand these same families to the consumer's Astro font 
 
 - **WHEN** the published tarball is inspected, or the library's stylesheets are searched for `@font-face` or a font-host URL
 - **THEN** no `.woff`, `.woff2`, `.ttf` or `.otf` file is present, no library stylesheet contains an `@font-face` rule, and no font-host hostname appears
+
 ### Requirement: Components are self-styled through tokens
 
 Each component SHALL carry its own scoped styles, and those styles SHALL take every value that has a library token from that token: colors from the palette, shadow offsets from `shadows.css`, space from the spacing scale and corner radii from the border-radius scale. A component SHALL NOT write a literal color, a literal margin, padding or gap, or a literal corner radius.

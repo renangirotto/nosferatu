@@ -156,7 +156,7 @@ The documentation site SHALL document each layout the library publishes on its o
 
 - **WHEN** a reader follows the example link on the BlogArticle page
 - **THEN** a standalone page of the docs site, built with the layout, opens and shows the heading, the description paragraph, the date line and the article body outside the Starlight documentation chrome
-- **AND** that page's prose renders in Plus Jakarta Sans, its code in Geist Mono and its headings in Outfit, because the docs site declares the three families to Astro's font configuration and the layout requests them
+- **AND** that page's prose renders in Jost, its code in Geist Mono and its headings in Outfit, because the docs site declares the three families to Astro's font configuration and the layout requests them
 
 #### Scenario: The example page can be flipped between schemes
 
@@ -183,6 +183,7 @@ The documentation site SHALL document each layout the library publishes on its o
 
 - **WHEN** a reader browses the docs site's sidebar
 - **THEN** a Layouts group lists the BlogArticle page, and following it opens that page
+
 ### Requirement: Html files are documented
 
 The documentation site SHALL document each document-structure file the library publishes on its own page, reachable from the sidebar under an HTML group. Because such a file renders document structure or head metadata and therefore cannot be embedded inside a documentation page, the page SHALL instead show the file's import line, a copyable usage example, the markup it produces, a props table giving each prop's type, whether it is required and its default, and a description of each slot it renders. The `BaseHead` page SHALL additionally state which stylesheet it imports on the consumer's behalf, and that the favicon path, the Open Graph type and the Twitter card type are fixed and are extended through `BaseHtml`'s `head` slot.
@@ -262,12 +263,12 @@ Because the documentation site is itself a consumer whose own cascade layers out
 #### Scenario: The three fonts are documented with their jobs
 
 - **WHEN** a reader follows the typography entry's link
-- **THEN** the typography page lists `--nf-font-family` (Outfit, the page's general text), `--nf-font-family-blog-post` (Plus Jakarta Sans, `BlogArticle` prose), `--nf-font-family-code-blog-post` (Geist Mono, `BlogArticle` code) and `--nf-font-weight` (`400`), each with the full stack it ships and the text it reaches
+- **THEN** the typography page lists `--nf-font-family` (Outfit, the page's general text), `--nf-font-family-blog-post` (Jost, `BlogArticle` prose), `--nf-font-family-code-blog-post` (Geist Mono, `BlogArticle` code) and `--nf-font-weight` (`400`), each with the full stack it ships and the text it reaches
 
 #### Scenario: Opting in is shown as runnable code
 
 - **WHEN** a reader wants the actual fonts
-- **THEN** the typography page shows both ways to get them — the `astro.config.mjs` font configuration and the package manager line installing `@fontsource-variable/outfit`, `@fontsource-variable/plus-jakarta-sans` and `@fontsource-variable/geist-mono` with their import lines — and states that the library ships no font file, loads nothing on the reader's behalf, and falls back to the system stacks when nothing is configured
+- **THEN** the typography page shows both ways to get them — the `astro.config.mjs` font configuration and the package manager line installing `@fontsource-variable/outfit`, `@fontsource-variable/jost` and `@fontsource-variable/geist-mono` with their import lines — and states that the library ships no font file, loads nothing on the reader's behalf, and falls back to the system stacks when nothing is configured
 
 #### Scenario: Substituting a font is documented
 
@@ -462,7 +463,7 @@ In its light theme, the documentation site SHALL take the following colors from 
 
 ### Requirement: Docs text uses the library's base fonts
 
-In both its light and dark themes, the documentation site SHALL set its body and interface text — paragraphs, headings, sidebar, top bar, table of contents and search — in the library's general font, and its code — inline code and fenced code blocks — in the library's code font, served by the site's own origin rather than from a third-party font host at page-view time. The site SHALL declare the three families to Astro's font configuration against the library's three property names and feed its own theme from `--nf-font-family` and `--nf-font-family-code-blog-post` rather than naming a family of its own, so that the docs demonstrate the path a consumer follows. Because Starlight renders the document head, the site SHALL render Astro's `Font` components through a head-component override, and SHALL import no Fontsource package in its stylesheet list. The library SHALL still load no font on the site's behalf.
+In both its light and dark themes, the documentation site SHALL set its body and interface text — paragraphs, headings, sidebar, top bar, table of contents and search — in the library's general font, and its code — inline code and fenced code blocks — in the library's code font, served by the site's own origin rather than from a third-party font host at page-view time. The site SHALL declare the three families to Astro's font configuration against the library's three property names, using the Fontsource API family names `Outfit`, `Jost` and `Geist Mono` for those entries, and feed its own theme from `--nf-font-family` and `--nf-font-family-code-blog-post` rather than naming a family of its own, so that the docs demonstrate the path a consumer follows. Because Starlight renders the document head, the site SHALL render Astro's `Font` components through a head-component override, and SHALL import no Fontsource package in its stylesheet list. The library SHALL still load no font on the site's behalf.
 
 #### Scenario: Plain text is in Outfit
 
@@ -483,6 +484,11 @@ In both its light and dark themes, the documentation site SHALL set its body and
 
 - **WHEN** the docs site's `astro.config.mjs` is inspected
 - **THEN** it declares the three families against `--nf-font-family`, `--nf-font-family-blog-post` and `--nf-font-family-code-blog-post`, and its stylesheet list carries no `@fontsource-variable/*` entry
+
+#### Scenario: The configuration uses Fontsource API family names
+
+- **WHEN** the docs site's `astro.config.mjs` is inspected
+- **THEN** the three font entries use `name: "Outfit"`, `name: "Jost"` and `name: "Geist Mono"`, with no `Variable` suffix in any `name` field
 
 #### Scenario: The head override renders the faces
 
@@ -751,7 +757,7 @@ The documentation site SHALL document `Figure` on its own page, showing its impo
 
 ### Requirement: Typography is documented on its own page
 
-The documentation site SHALL document the library's typography on a dedicated page reachable from the sidebar, and that page SHALL own the type scale, the three font families, the ways to obtain them and the ways to replace or decline them, so the styles page carries only a handoff to it.
+The documentation site SHALL document the library's typography on a dedicated page reachable from the sidebar, and that page SHALL own the type scale, the three font families, the ways to obtain them and the ways to replace or decline them, so the styles page carries only a handoff to it. The page SHALL use Fontsource API family names in configuration and the npm published family names in its stacks, with Jost as the article family.
 
 #### Scenario: The page is reachable from the sidebar
 
@@ -761,7 +767,12 @@ The documentation site SHALL document the library's typography on a dedicated pa
 #### Scenario: The Astro configuration is shown as a copyable snippet
 
 - **WHEN** a reader wants the actual fonts
-- **THEN** the page shows an `astro.config.mjs` snippet declaring the three families with `fontProviders.fontsource()` and with `cssVariable` set to exactly `--nf-font-family`, `--nf-font-family-blog-post` and `--nf-font-family-code-blog-post`
+- **THEN** the page shows an `astro.config.mjs` snippet declaring the three families with `fontProviders.fontsource()`, with `cssVariable` set to exactly `--nf-font-family`, `--nf-font-family-blog-post` and `--nf-font-family-code-blog-post`, and with `name` set to the Fontsource API family names `Outfit`, `Jost` and `Geist Mono`
+
+#### Scenario: The configuration names omit the Variable suffix
+
+- **WHEN** a reader inspects the `name` values in the Astro configuration snippet
+- **THEN** none ends with `Variable`, even though the documented CSS stacks begin with names such as `Jost Variable`
 
 #### Scenario: The weights and styles the library needs are named
 
@@ -782,4 +793,3 @@ The documentation site SHALL document the library's typography on a dedicated pa
 
 - **WHEN** a reader compares the font configuration route with installing the Fontsource packages
 - **THEN** the page states that the configuration route needs no package installed and lets the build choose subsets and preloads, that the package route remains supported through optional peer dependencies, and that the library ships no font file on either route
-

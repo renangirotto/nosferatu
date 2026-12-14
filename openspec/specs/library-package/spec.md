@@ -76,6 +76,7 @@ Every module specifier in published source SHALL resolve in a consuming project 
 
 - **WHEN** a consuming Astro project that declares no font family builds a page from `BlogArticle`, whose source imports the modules Astro provides for its font configuration
 - **THEN** the build resolves every import, the page renders, and the consuming project's manifest gains no entry for them because the library declares no such dependency and the modules come from the consumer's own Astro
+
 ### Requirement: Tarball contents limited to library sources
 
 The published tarball SHALL contain only the library's components, layouts, document-structure files, shared types, styles, package manifest, README and license. Stylesheets MAY be nested in subdirectories under `src/styles/`, and every such file SHALL be packed. The tarball SHALL NOT contain the documentation site, its dependencies, workspace configuration, tooling configuration such as `tsconfig.json`, tests, or any font binary.
@@ -136,7 +137,7 @@ The library SHALL declare `astro` `^7.0.0` as a peer dependency. Its only runtim
 
 ### Requirement: Fonts are an optional peer dependency
 
-The library SHALL name the Fontsource packages that supply its three base fonts — `@fontsource-variable/outfit`, `@fontsource-variable/plus-jakarta-sans` and `@fontsource-variable/geist-mono` — as peer dependencies marked optional in its manifest, so the version range it is written against is machine-readable while no package manager installs them for a consumer or warns about their absence. The library SHALL NOT list them under `dependencies`, and SHALL NOT import them from any published source file: a consumer who wants the fonts installs the packages and imports them from their own project.
+The library SHALL name the Fontsource packages that supply its three base fonts — `@fontsource-variable/outfit`, `@fontsource-variable/jost` and `@fontsource-variable/geist-mono` — as peer dependencies marked optional in its manifest, so the version range it is written against is machine-readable while no package manager installs them for a consumer or warns about their absence. The library SHALL NOT list them under `dependencies`, and SHALL NOT import them from any published source file: a consumer who wants the fonts installs the packages and imports them from their own project.
 
 #### Scenario: Install without the fonts
 

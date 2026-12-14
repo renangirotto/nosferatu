@@ -169,7 +169,7 @@ Headings SHALL NOT be given a family by the layout: they inherit the page's gene
 #### Scenario: Prose, code and headings each get their font
 
 - **WHEN** a reader opens a page built from `BlogArticle`, in a project whose Astro configuration declares the three families, and inspects a paragraph, a link inside it, a `code` element and an `h2`
-- **THEN** the paragraph, the link and any `strong` or `span` render in Plus Jakarta Sans, the `code` element renders in Geist Mono, and the `h2` renders in Outfit
+- **THEN** the paragraph, the link and any `strong` or `span` render in Jost, the `code` element renders in Geist Mono, and the `h2` renders in Outfit
 
 #### Scenario: Slot content gets the fonts too
 
@@ -198,8 +198,8 @@ Headings SHALL NOT be given a family by the layout: they inherit the page's gene
 
 #### Scenario: The consumer configures the fonts and writes no import
 
-- **WHEN** a consuming project's Astro configuration declares `Outfit Variable`, `Plus Jakarta Sans Variable` and `Geist Mono Variable` with `cssVariable` set to `--nf-font-family`, `--nf-font-family-blog-post` and `--nf-font-family-code-blog-post` respectively, and a page is built from `BlogArticle` without importing any font package in the page or the project's styles
-- **THEN** the built page's head contains `@font-face` rules and preload links for the fonts, and the prose renders in Plus Jakarta Sans rather than in a system font
+- **WHEN** a consuming project's Astro configuration declares `Outfit`, `Jost` and `Geist Mono` with `cssVariable` set to `--nf-font-family`, `--nf-font-family-blog-post` and `--nf-font-family-code-blog-post` respectively, and a page is built from `BlogArticle` without importing any font package in the page or the project's styles
+- **THEN** the built page's head contains `@font-face` rules and preload links for the fonts, and the prose renders in Jost rather than in a system font
 
 #### Scenario: Only one family is configured
 
@@ -215,6 +215,7 @@ Headings SHALL NOT be given a family by the layout: they inherit the page's gene
 
 - **WHEN** a consumer declares a family with a `cssVariable` of their own, such as `--font-site`, and builds a page from `BlogArticle`
 - **THEN** the layout renders no font for it — the consumer's own `<Font>` render remains the only thing that loads it — and the page keeps the fallbacks for the three library names
+
 ### Requirement: BlogArticle renders an optional publication date
 
 `BlogArticle` SHALL accept an optional `date` prop holding a `Date`. When supplied, the layout SHALL render a `time` element with the class `nf-layout-blog-article-date` after the description paragraph, or after the `h1` when there is no description. Its `datetime` attribute SHALL hold the calendar date as `YYYY-MM-DD`, and its text SHALL be that date as a long date in the layout's `lang`, resolved in UTC. Without the prop, no `time` element SHALL be rendered.
