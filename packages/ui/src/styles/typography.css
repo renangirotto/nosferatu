@@ -1,19 +1,11 @@
 :root {
-	/*
-   * Base fonts. The library names the families and never loads them: a
-   * consumer installs the matching Fontsource package (or supplies the font
-   * itself) and each stack falls through to a system font when they do not.
-   * The variable family name comes first, then the static one, so either
-   * @fontsource-variable/* or @fontsource/* works.
-   */
 	--nf-font-family:
 		"Outfit Variable", "Outfit", system-ui, -apple-system, sans-serif;
 	--nf-font-family-blog-post:
-		"Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system,
-		sans-serif;
+		"Jost Variable", "Jost", system-ui, -apple-system, sans-serif;
 	--nf-font-family-code-blog-post:
 		"Geist Mono Variable", "Geist Mono", ui-monospace, monospace;
-	--nf-font-weight: 400;
+	--nf-font-weight: 450;
 
 	/* Viewport interpolation */
 	--nf-typography-viewport-min: 560px;
@@ -62,7 +54,7 @@
 
 	/* p */
 	--nf-typography-font-size-base-min: 1rem;
-	--nf-typography-font-size-base-max: 1rem;
+	--nf-typography-font-size-base-max: 1.125rem;
 	--nf-typography-font-size-base: calc(
 		var(--nf-typography-font-size-base-min) +
 			var(--nf-typography-viewport-progress) *
@@ -82,6 +74,10 @@ body {
 	font-family: var(--nf-font-family);
 	font-weight: var(--nf-font-weight);
 	color: light-dark(var(--nf-grey-d-100), var(--nf-grey-l-10));
+
+	strong {
+		font-weight: 650;
+	}
 }
 
 /*
@@ -105,7 +101,10 @@ body {
 	}
 
 	button,
-	p {
+	p,
+	ol,
+	ul,
+	code {
 		font-size: var(--nf-typography-font-size-base);
 	}
 }

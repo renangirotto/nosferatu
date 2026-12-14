@@ -15,14 +15,14 @@
  * rather than a system fallback.
  */
 import "@fontsource-variable/outfit";
-import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jost";
 import "@fontsource-variable/geist-mono";
 import "astro-nosferatu/styles/index.css";
 
 const rows = [
-	{ selector: "h1", min: "3rem", max: "3.5rem" },
-	{ selector: "h2", min: "2.5rem", max: "3rem" },
-	{ selector: "h3", min: "2rem", max: "2.5rem" },
+	{ selector: "h1", min: "2.5rem", max: "2.75rem" },
+	{ selector: "h2", min: "2rem", max: "2.25rem" },
+	{ selector: "h3", min: "1.75rem", max: "2rem" },
 	{ selector: "p", min: "1rem", max: "1.125rem" },
 ];
 ---
@@ -59,9 +59,9 @@ const rows = [
 
 			<h3>A third-level heading</h3>
 			<p>
-				Below <code>560px</code> and above <code>1088px</code> the sizes keep
-				following the same line rather than holding at a bound. The two viewport
-				bounds set the slope, not a limit.
+				Below <code>560px</code> and above <code>1088px</code> the sizes hold at
+				their minimum and maximum — <code>progress()</code> clamps its result,
+				so the two viewport bounds are real limits.
 			</p>
 
 			<h4>h4 is not sized by the library</h4>

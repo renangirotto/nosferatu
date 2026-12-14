@@ -16,7 +16,7 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.fontsource(),
-			name: "Outfit Variable",
+			name: "Outfit",
 			cssVariable: "--nf-font-family",
 			weights: ["100 900"],
 			styles: ["normal"],
@@ -25,7 +25,7 @@ export default defineConfig({
 		},
 		{
 			provider: fontProviders.fontsource(),
-			name: "Plus Jakarta Sans Variable",
+			name: "Jost",
 			cssVariable: "--nf-font-family-blog-post",
 			weights: ["200 800"],
 			styles: ["normal", "italic"],
@@ -34,7 +34,7 @@ export default defineConfig({
 		},
 		{
 			provider: fontProviders.fontsource(),
-			name: "Geist Mono Variable",
+			name: "Geist Mono",
 			cssVariable: "--nf-font-family-code-blog-post",
 			weights: ["100 900"],
 			styles: ["normal"],
