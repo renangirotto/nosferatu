@@ -39,18 +39,18 @@ Every design value is a CSS custom property prefixed with `--nf-`. Colors come f
 
 ### Fonts
 
-The library **names** three fonts and never loads them: Outfit for the page, Plus Jakarta Sans for `BlogArticle` prose and Geist Mono for its code. No font file ships in this package, and nothing is requested from a font host.
+The library **names** three fonts and never loads them: Outfit for the page, Jost for `BlogArticle` prose and Geist Mono for its code. No font file ships in this package, and nothing is requested from a font host.
 
 Install the ones you want — they are optional peer dependencies — and import them yourself:
 
 ```sh
-npm install @fontsource-variable/outfit @fontsource-variable/plus-jakarta-sans @fontsource-variable/geist-mono
+npm install @fontsource-variable/outfit @fontsource-variable/jost @fontsource-variable/geist-mono
 ```
 
 ```astro
 ---
 import '@fontsource-variable/outfit';
-import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jost';
 import '@fontsource-variable/geist-mono';
 import 'astro-nosferatu/styles/index.css';
 ---
