@@ -15,22 +15,22 @@ import 'astro-nosferatu/styles/index.css';
 
 It includes, in order:
 
-| File                               | What it contains                                                                                                                                              |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tokens.css`                       | Every token the library publishes, as four imports — it declares nothing itself                                                                               |
-| `colors/index.css`                 | The color palette, which is a folder: it imports the two files below and declares nothing itself                                                              |
-| `colors/colors-dark.css`           | Every `-d-` token on `:root` — the dark-mode scale, opaque and 25% opacity                                                                                    |
-| `colors/colors-light.css`          | Every `-l-` token on `:root` — the light-mode scale, opaque and 25% opacity                                                                                   |
-| `shadows.css`                      | `--nf-shadow-*` box-shadow values on `:root`, one per palette color, plus `--nf-shadow-depth`                                                                 |
-| `spacings.css`                     | `--nf-spacing-*` on `:root` — the spacing scale, in `px`                                                                                                      |
-| `borders.css`                      | `--nf-border-radius-*` on `:root` — the corner radii, in `px`                                                                                                 |
-| `generic.css`                      | `--nf-container-*-size` on `:root` — general-purpose container widths, in `px`                                                                                |
-| `reset.css`                        | box-sizing, margin reset, `color-scheme`, `100dvh` body container, media and form-control defaults, text wrapping                                             |
-| [`typography.css`](../typography/) | `--nf-typography-*` and `--nf-font-*` custom properties on `:root`, a fluid `font-size` on `h1`, `h2`, `h3` and `p`, and the font family and weight of `body` |
+| File                               | What it contains                                                                                                                                                                                                           |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tokens.css`                       | Every token the library publishes, as four imports — it declares nothing itself                                                                                                                                            |
+| `colors/index.css`                 | The color palette, which is a folder: it imports the two files below and declares nothing itself                                                                                                                           |
+| `colors/colors-dark.css`           | Every `-d-` token on `:root` — the dark-mode scale, opaque and 25% opacity                                                                                                                                                 |
+| `colors/colors-light.css`          | Every `-l-` token on `:root` — the light-mode scale, opaque and 25% opacity                                                                                                                                                |
+| `shadows.css`                      | `--nf-shadow-*` box-shadow values on `:root`, one per palette color, plus `--nf-shadow-depth`                                                                                                                              |
+| `spacings.css`                     | `--nf-spacing-*` on `:root` — the spacing scale, in `px`                                                                                                                                                                   |
+| `borders.css`                      | `--nf-border-radius-*` on `:root` — the corner radii, in `px`                                                                                                                                                              |
+| `generic.css`                      | `--nf-container-*-size` on `:root` — general-purpose container widths, in `px`                                                                                                                                             |
+| `reset.css`                        | box-sizing, margin reset, `color-scheme`, `100dvh` body container, media and form-control defaults, text wrapping                                                                                                          |
+| [`typography.css`](../typography/) | `--nf-typography-*` and `--nf-font-*` custom properties on `:root`; a fluid `font-size` on `h1`, `h2`, `h3`, `button`, `p`, `ol`, `ul` and `code`; and the font family, weight and color of `body`, with `strong` at `650` |
 
 `tokens.css` is the aggregate: importing it is the same as importing `colors/index.css`, `shadows.css`, `spacings.css` and `borders.css`, and it declares no property of its own. The typographic properties are **not** part of it — `--nf-font-family`, `--nf-font-weight` and the `--nf-typography-*` scale come with `typography.css`, which also owns the element rules that use them. Nor is `generic.css`: `index.css` imports it separately, into the same `nosferatu.tokens` layer.
 
-`typography.css` is the only file besides the reset that touches your own elements: loading `index.css` sizes your `h1`, `h2`, `h3` and `p`, and sets the font family and weight of your `body`, which everything else inherits. It sizes nothing else — `a`, `h4`–`h6`, lists, blockquotes and code keep the browser's own sizes — and it sets no color, line-height or margin on anything. See [Typography](../typography/) for the three typefaces, the type scale and how to opt out of either.
+`typography.css` is the only file besides the reset that touches your own elements: loading `index.css` sizes your `h1`, `h2`, `h3`, `button`, `p`, `ol`, `ul` and `code`, sets the font family, weight and text color of your `body`, which everything else inherits, and makes `strong` weight `650`. It sizes nothing else — `a`, `h4`–`h6` and blockquotes keep the browser's own sizes — and it sets no line-height or margin on anything. See [Typography](../typography/) for the three typefaces, the type scale and how to opt out of either.
 
 ## Cascade layers
 

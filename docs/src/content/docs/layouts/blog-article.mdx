@@ -5,7 +5,7 @@ description: A layout that renders a whole article document from a required titl
 
 `BlogArticle` is a layout, not a component: it renders the entire document — doctype, `<html>`, `<head>` and `<body>` — so a page file can be nothing but the layout and its content. That is also why there is no live demo on this page: a document cannot be nested inside this one.
 
-The document and its head are not hand-written here. The layout renders [BaseHtml](../../html/base-html/) with [BaseHead](../../html/base-head/) in its `head` slot, and puts its own markup in the body — see those pages for the full metadata list and for how to add a tag the head does not cover.
+The document and its head are not hand-written here. The layout renders [BaseHtml](../../html/base-html/) with [BaseHead](../../html/base-head/) in its `head` slot, and puts its own markup in the body — see those pages for the full metadata list and for how to add a tag the head does not cover. The layout adds its own `layout-head` slot inside the head for anything else.
 
 [See it rendered →](../../examples/blog-article/) — a standalone page built with the layout, carrying a dark/light switch so you can compare both color schemes without changing your operating system's preference.
 
@@ -23,8 +23,10 @@ import BlogArticle from 'astro-nosferatu/layouts/BlogArticle.astro';
 ---
 
 <BlogArticle
+	id="night"
 	title="Nosferatu, a sympathy for the night"
 	description="A worked example of the BlogArticle layout, rendered as its own document."
+	metaDescription="A shortened description for search results and social cards."
 	date={new Date('2026-12-09T00:00:00Z')}
 >
 	<p>The article body goes here, as ordinary markup or library components.</p>
@@ -40,76 +42,103 @@ import BlogArticle from 'astro-nosferatu/layouts/BlogArticle.astro';
 		<!-- everything BaseHead renders: charset, color-scheme, generator,
 		     viewport, favicon, canonical, og:* and twitter:* -->
 		<title>Nosferatu, a sympathy for the night</title>
-		<meta name="description" content="A worked example of the BlogArticle layout, rendered as its own document." />
+		<meta name="description" content="A shortened description for search results and social cards." />
+		<!-- layout-head slot -->
 	</head>
 	<body>
+		<!-- layout-before-main slot -->
 		<main class="nf-layout-blog-article">
 			<div class="nf-container">
-				<article class="nf-layout-blog-article-content">
-					<h1>Nosferatu, a sympathy for the night</h1>
-					<p>A worked example of the BlogArticle layout, rendered as its own document.</p>
-					<time class="nf-layout-blog-article-date" datetime="2026-12-09">December 9, 2026</time>
-					<!-- slot content -->
+				<article id="night" class="nf-layout-blog-article-content">
+					<header class="nf-layout-blog-article-header">
+						<h1>Nosferatu, a sympathy for the night</h1>
+						<p>A worked example of the BlogArticle layout, rendered as its own document.</p>
+						<p class="nf-layout-blog-article-date">
+							<time datetime="2026-12-09">December 9, 2026</time>
+						</p>
+					</header>
+					<!-- default slot -->
 				</article>
 			</div>
 		</main>
+		<!-- layout-after-main slot -->
 	</body>
 </html>
 ```
 
-The paragraph and the `time` are both conditional. Passing only a `title` produces neither — no empty `<p>` and no date line:
+The description paragraph and the date line are both conditional. Passing only a `title` produces neither — no empty `<p>` and no date line — while the header still wraps the `h1`. Without `id`, the `article` carries no `id` attribute:
 
 ```html
 <article class="nf-layout-blog-article-content">
-	<h1>Nosferatu, a sympathy for the night</h1>
-	<!-- slot content -->
+	<header class="nf-layout-blog-article-header">
+		<h1>Nosferatu, a sympathy for the night</h1>
+	</header>
+	<!-- default slot -->
 </article>
 ```
 
-The same applies to the head: with no `description` there is no `<meta name="description">`, no `og:description` and no `twitter:description`, rather than a tag with an empty `content`.
+The same applies to the head: with no `description` and no `metaDescription` there is no `<meta name="description">`, no `og:description` and no `twitter:description`, rather than a tag with an empty `content`. When both are passed, `metaDescription` wins for those tags.
 
-The layout writes three classes: `nf-layout-blog-article` on `main`, `nf-layout-blog-article-content` on the `article` and `nf-layout-blog-article-date` on the `time`. The `div.nf-container` between `main` and `article` is the library's [Container](../../components/container/), which centres and caps the article. The `h1` and the description paragraph are deliberately unclassed — reach them as `.nf-layout-blog-article h1` and `.nf-layout-blog-article-content > p`. The `time` is the exception: article bodies contain dates of their own, so the layout styles its date line through a class instead of an element selector, and your own `<time>` inside the slot is left alone.
+The layout writes four classes: `nf-layout-blog-article` on `main`, `nf-layout-blog-article-content` on the `article`, `nf-layout-blog-article-header` on the header wrapping the title, description and date, and `nf-layout-blog-article-date` on the date paragraph. When `id` is passed it becomes the `article`'s `id`. The `div.nf-container` between `main` and `article` is the library's [Container](../../components/container/), which centres and caps the article. The `h1` and the description paragraph are deliberately unclassed — reach them as `.nf-layout-blog-article h1` and the unclassed `p` inside `.nf-layout-blog-article-header`. The date line is the exception: article bodies contain dates of their own, so the layout styles its date paragraph through a class instead of an element selector, and your own `<time>` inside the slot is left alone.
 
 In a real build you will also see Astro's own scope on these elements (an `astro-<hash>` class or a `data-astro-cid-<hash>` attribute, depending on your `scopedStyleStrategy`). The layout declares a `<style>` block, so Astro scopes it; that marker is generated, is not part of the layout's contract, and is not something to write selectors against.
 
 ## Props
 
-| Prop               | Type     | Required | Default | What it does                                                                                                                                                                                                                      |
-| ------------------ | -------- | -------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `title`            | `string` | Yes      | —       | Used twice: as the document's `<title>` and as the `h1` at the top of the article.                                                                                                                                                |
-| `description`      | `string` | No       | —       | Used twice: as the page's `<meta name="description">` and as the paragraph directly under the heading. Omit it and neither appears.                                                                                               |
-| `date`             | `Date`   | No       | —       | The publication date, rendered as a `<time class="nf-layout-blog-article-date">` line under the description: a machine-readable `datetime` of `YYYY-MM-DD` and a long label written in `lang`. Omit it and no `time` is rendered. |
-| `lang`             | `string` | No       | `'en'`  | The `lang` attribute of the `<html>` element and the language the date is written in, passed through to [BaseHtml](../../html/base-html/).                                                                                        |
-| `imageSocialMedia` | `string` | No       | —       | The sharing image, passed through to [BaseHead](../../html/base-head/) and rendered as `og:image` and `twitter:image`. Omit it and neither tag appears.                                                                           |
+| Prop               | Type     | Required | Default | What it does                                                                                                                                                                                                                                      |
+| ------------------ | -------- | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`            | `string` | Yes      | —       | Used twice: as the document's `<title>` and as the `h1` inside the article header.                                                                                                                                                                |
+| `description`      | `string` | No       | —       | The paragraph under the heading. Also supplies the page description metadata when `metaDescription` is omitted. Omit it and no paragraph appears.                                                                                                 |
+| `metaDescription`  | `string` | No       | —       | Overrides `description` for the page description metadata only: `<meta name="description">`, `og:description` and `twitter:description`. With no `description` it supplies the metadata without adding a paragraph.                               |
+| `date`             | `Date`   | No       | —       | The publication date, rendered as a `<p class="nf-layout-blog-article-date">` under the description with a `<time datetime="YYYY-MM-DD">` inside: the long label is written in `lang` and formatted in UTC. Omit it and no date line is rendered. |
+| `id`               | `string` | No       | —       | The `id` attribute of the `article`.                                                                                                                                                                                                              |
+| `lang`             | `string` | No       | `'en'`  | The `lang` attribute of the `<html>` element and the language the date is written in, passed through to [BaseHtml](../../html/base-html/).                                                                                                        |
+| `imageSocialMedia` | `string` | No       | —       | The sharing image, passed through to [BaseHead](../../html/base-head/) and rendered as `og:image` and `twitter:image`. Omit it and neither tag appears.                                                                                           |
 
 `title` is the only required prop, and `astro check` reports a missing one as a type error rather than rendering an empty heading. The layout accepts nothing else: it does not forward native attributes and does not merge a `class`, because the markup above is its contract.
+
+If you pass both `description` and `metaDescription`, the paragraph under the heading uses `description` while the head metadata uses `metaDescription`.
 
 `date` takes a real `Date`, not a string, so a content-collection entry's date can be passed straight through. Its label is formatted during the build with `Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' })`: `December 9, 2026` in `en`, `9 de dezembro de 2026` in `pt-BR`. Two consequences are worth knowing — the label is written in the language the page was built in, so changing `lang` changes it only after a rebuild, and it is always formatted in UTC, so a machine in another time zone cannot shift the calendar day.
 
 ## Slots
 
-| Slot    | Required | What it renders                                                                                                                                                               |
-| ------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| default | No       | The article body, rendered inside the `article` after the description paragraph and the date line. Omit it and the article is just the heading, the description and the date. |
+| Slot                 | Required | What it renders                                                                                                                                           |
+| -------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `layout-head`        | No       | Inside `<head>`, through [BaseHead](../../html/base-head/), after the font elements. Use it for extra head tags such as `<meta>`, `<link>` or `<script>`. |
+| `layout-before-main` | No       | Inside `<body>`, before `main`.                                                                                                                           |
+| default              | No       | The article body, rendered inside the `article` after the header. Omit it and the article is just the heading, the description and the date.              |
+| `layout-after-main`  | No       | Inside `<body>`, after `main`.                                                                                                                            |
+
+Pass named slots with `slot` on the content:
+
+```astro
+<BlogArticle title="Nosferatu, a sympathy for the night">
+	<meta slot="layout-head" name="theme-color" content="#282A36" />
+	<p slot="layout-before-main">Above the article.</p>
+	<p>The article body.</p>
+	<p slot="layout-after-main">Below the article.</p>
+</BlogArticle>
+```
 
 ## Styling
 
-The layout styles three things: the **width** of the article, the **font** its prose and code are set in, and the **date line** — its size, its color and the space below it. It sets no font size for the headings and paragraphs — they take the library's global [type scale](../../typography/), the same as everywhere else on the page — and it adds no spacing or color anywhere else.
+The layout sets the article's **width**, the **fonts and weight** of its prose, the **spacing** of the article's elements, the look of its **links and inline code**, and the **date line**. It sets no font size for the headings or prose paragraphs — they take the library's global [type scale](../../typography/), the same as everywhere else on the page; the date line and inline code have their own sizes. Everything it styles lives inside `.nf-layout-blog-article`, so the markup you pass into the default slot is styled just like the heading, description and date the layout renders itself.
 
 ### The article's width
 
-The `article` sits in a [Container](../../components/container/), so it is centred in `main`, fills the available width, and stops growing at a cap. The layout narrows that container to the small size on its `main`:
+The `article` sits in a [Container](../../components/container/), so it is centred in `main`, fills the available width, and stops growing at a cap. The layout sets `--nf-container-max-inline-size` to `720px` on `main`, which the `Container` inherits:
 
 ```css
 .nf-layout-blog-article {
-	--nf-container-max-inline-size: var(--nf-container-small-size);
+	--nf-container-max-inline-size: 720px;
 }
 ```
 
-The cap is therefore [`--nf-container-small-size`](../../styles/#container), `856px`. To change one article's width, set the variable on its container — a value on the element wins over the one it inherits from `main`, whatever the order:
+The cap is therefore `720px`. To change one article's width, set the variable on its container — a value on the element wins over the one it inherits from `main`, whatever the order:
 
 ```css
-/* A narrower article, without moving the shared container size */
+/* A narrower article, without moving anything else */
 .nf-layout-blog-article .nf-container {
 	--nf-container-max-inline-size: 640px;
 }
@@ -117,17 +146,19 @@ The cap is therefore [`--nf-container-small-size`](../../styles/#container), `85
 
 ### The article's fonts
 
-| Elements                   | Property                                    | Default                                                               |
-| -------------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
-| `p`, `strong`, `span`, `a` | `--nf-layout-blog-article-font-family`      | [`--nf-font-family-blog-post`](../../typography/) — Plus Jakarta Sans |
-| `p`                        | `--nf-layout-blog-article-font-weight`      | [`--nf-font-weight`](../../typography/) — `400`                       |
-| `code`, `pre`              | `--nf-layout-blog-article-font-family-code` | [`--nf-font-family-code-blog-post`](../../typography/) — Geist Mono   |
+| Elements                               | Property                                    | Default                                                             |
+| -------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------- |
+| `p`, `ul`, `ol`, `strong`, `span`, `a` | `--nf-layout-blog-article-font-family`      | [`--nf-font-family-blog-post`](../../typography/) — Jost            |
+| `p`, `ul`, `ol`                        | `--nf-layout-blog-article-font-weight`      | `450`                                                               |
+| `code`, `pre`                          | `--nf-layout-blog-article-font-family-code` | [`--nf-font-family-code-blog-post`](../../typography/) — Geist Mono |
+
+Paragraphs and lists also get `line-height: 1.8`.
 
 Four details are deliberate:
 
-- **Headings are left out.** They inherit the page's general font from `body`, so an article reads as Outfit for its structure and Plus Jakarta Sans for its prose.
-- **The date line is left out too.** It is structural metadata like a heading, not prose, so it keeps the page's general font.
-- **`strong` gets the family but not the weight.** Applying `400` to it would un-bold every emphasis in the article, so it keeps the browser's own heavier weight.
+- **Headings are left out.** They inherit the page's general font from `body`, so an article reads as Outfit for its structure and Jost for its prose.
+- **The date line takes the article font too.** It is a paragraph inside the header, so it follows the `p` rules; its own rule sets its size and muted color.
+- **`strong` gets the family but not the weight.** Applying `450` to it would flatten every emphasis in the article, so it keeps the heavier weight the library gives `strong`; `span` and `a` get the family as well.
 - **`pre` is styled as well as `code`**, because a fenced block is `<pre><code>` and `pre` carries the browser's own monospace, which would otherwise beat inheritance.
 
 All of this applies to the markup you pass into the default slot just as much as to the heading and description the layout renders itself — the rules are rooted at `.nf-layout-blog-article`, and the body of an article _is_ slot content. Nothing outside that root is touched.
@@ -143,30 +174,44 @@ Declare none and each stack falls through to a system font: the page carries no 
 }
 ```
 
+### Spacing and prose rhythm
+
+Inside the article the layout sets its vertical spacing from the library's spacing scale: headings that have a following element get a bottom margin of 16px (24px when a paragraph follows), and paragraphs and lists that have a following element get 32px, growing to 56px before a heading. The header is separated from the article body by 64px when the body follows it, and `main` ends with 128px of padding. When the layout's `main` is 856px or wider, headings and paragraphs get 16px of inline padding.
+
+### Links and inline code
+
+Links in the article take the article font, weight `600`, inline padding from the spacing scale and a small radius. Their color is `--nf-layout-blog-article-link-color` (default `var(--nf-purple-d-60)`) and their hover background is `--nf-layout-blog-article-link-color-hover` (default `var(--nf-purple-d-60-25)`).
+
+Inline `code` is an inline block at `0.875rem` and weight `600`, with a light/dark green text color, a translucent grey background, and inline padding and a corner radius from the spacing and radius scales. A fenced block's `<code>` matches the same rule; the `pre` around it carries the code font.
+
 ### The date line
 
-The `time` element is the one part of the article the layout styles through a class rather than an element selector, so your own `<time>` inside the slot keeps its own styling. Its size and color are layout properties, set on `.nf-layout-blog-article` like the fonts, and listed with every other property in the table below; the space beneath it comes from the library's spacing scale and is not a property of its own. To re-tune one article's date line:
+The date line is a `p.nf-layout-blog-article-date` inside the header, wrapping a `<time>` with the date. The layout styles the paragraph through the class, so your own `<time>` inside the slot is left alone. Its size, color and the accent rule on the inline-start of the `<time>` are layout properties, set on `.nf-layout-blog-article` like the fonts and listed with every other property in the table below; the space beneath it comes from the paragraph and header spacing and is not a property of its own. To re-tune one article's date line:
 
 ```css
 .nf-layout-blog-article {
-	--nf-layout-blog-article-date-font-size: 1rem;
+	--nf-layout-blog-article-date-font-size: 0.875rem;
 	--nf-layout-blog-article-date-color: light-dark(
 		var(--nf-grey-l-50),
 		var(--nf-grey-d-60)
 	);
+	--nf-layout-blog-article-date-border-color: var(--nf-green-l-40);
 }
 ```
 
 ### Every property the layout exposes
 
-| Property                                    | Default                                                | What it controls                       |
-| ------------------------------------------- | ------------------------------------------------------ | -------------------------------------- |
-| `--nf-container-max-inline-size`            | `var(--nf-container-small-size)`, set on `main`        | Maximum width of the `article`.        |
-| `--nf-layout-blog-article-font-family`      | `var(--nf-font-family-blog-post)`                      | Font of `p`, `strong`, `span` and `a`. |
-| `--nf-layout-blog-article-font-family-code` | `var(--nf-font-family-code-blog-post)`                 | Font of `code` and `pre`.              |
-| `--nf-layout-blog-article-font-weight`      | `var(--nf-font-weight)`                                | Weight of the article's paragraphs.    |
-| `--nf-layout-blog-article-date-font-size`   | `0.875rem`                                             | Font size of the date line.            |
-| `--nf-layout-blog-article-date-color`       | `light-dark(var(--nf-grey-l-60), var(--nf-grey-d-40))` | Color of the date line.                |
+| Property                                     | Default                                                    | What it controls                                              |
+| -------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------- |
+| `--nf-container-max-inline-size`             | `720px`, set on `main`                                     | Maximum width of the `article`.                               |
+| `--nf-layout-blog-article-font-family`       | `var(--nf-font-family-blog-post)`                          | Font of `p`, `ul`, `ol`, `strong`, `span` and `a`.            |
+| `--nf-layout-blog-article-font-family-code`  | `var(--nf-font-family-code-blog-post)`                     | Font of `code` and `pre`.                                     |
+| `--nf-layout-blog-article-font-weight`       | `450`                                                      | Weight of paragraphs and lists.                               |
+| `--nf-layout-blog-article-link-color`        | `var(--nf-purple-d-60)`                                    | Color of links in the article.                                |
+| `--nf-layout-blog-article-link-color-hover`  | `var(--nf-purple-d-60-25)`                                 | Hover background of links in the article.                     |
+| `--nf-layout-blog-article-date-font-size`    | `1rem`                                                     | Font size of the date line.                                   |
+| `--nf-layout-blog-article-date-color`        | `light-dark(var(--nf-grey-l-60), var(--nf-grey-d-40))`     | Color of the date line.                                       |
+| `--nf-layout-blog-article-date-border-color` | `light-dark(var(--nf-purple-l-40), var(--nf-purple-d-60))` | Color of the rule on the inline-start of the date's `<time>`. |
 
 ### Everything else
 
