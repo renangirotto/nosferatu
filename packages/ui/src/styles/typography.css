@@ -17,7 +17,7 @@
 	);
 
 	/* h1 */
-	--nf-typography-font-size-h1-min: 2.5rem;
+	--nf-typography-font-size-h1-min: 2.25rem;
 	--nf-typography-font-size-h1-max: 2.75rem;
 	--nf-typography-font-size-h1: calc(
 		var(--nf-typography-font-size-h1-min) +
