@@ -53,7 +53,7 @@
 	);
 
 	/* p */
-	--nf-typography-font-size-base-min: 1rem;
+	--nf-typography-font-size-base-min: 1.125rem;
 	--nf-typography-font-size-base-max: 1.125rem;
 	--nf-typography-font-size-base: calc(
 		var(--nf-typography-font-size-base-min) +

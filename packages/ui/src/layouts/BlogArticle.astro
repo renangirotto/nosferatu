@@ -88,7 +88,8 @@ const dateLabel = date
 		--nf-container-max-inline-size: 720px;
 
 		container: nf-layout / inline-size;
-		padding-block-end: calc(4 * var(--nf-spacing-base-up-4));
+		padding-block: var(--nf-spacing-base-up-4)
+			calc(4 * var(--nf-spacing-base-up-4));
 
 		h1,
 		h2,
@@ -125,9 +126,7 @@ const dateLabel = date
 		h2,
 		h3,
 		p {
-			@container nf-layout (width >= 856px) {
-				padding-inline: var(--nf-spacing-base);
-			}
+			padding-inline: var(--nf-spacing-base);
 		}
 
 		strong,
