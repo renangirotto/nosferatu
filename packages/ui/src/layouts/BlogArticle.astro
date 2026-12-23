@@ -79,6 +79,7 @@ const dateLabel = date
 		--nf-layout-blog-article-font-family-code: var(
 			--nf-font-family-code-blog-post
 		);
+		--nf-layout-blog-article-font-size: var(--nf-font-size-blog-post, 1.25rem);
 		--nf-layout-blog-article-font-weight: 450;
 		--nf-layout-blog-article-date-font-size: 1rem;
 		--nf-layout-blog-article-date-color: light-dark(
@@ -94,7 +95,8 @@ const dateLabel = date
 		h1,
 		h2,
 		h3 {
-			line-height: 1.2;
+			font-weight: 750;
+			line-height: 1.3;
 
 			&:not(:last-child) {
 				margin-block-end: var(--nf-spacing-base);
@@ -109,6 +111,7 @@ const dateLabel = date
 		ul,
 		ol {
 			font-family: var(--nf-layout-blog-article-font-family);
+			font-size: var(--nf-layout-blog-article-font-size);
 			font-weight: var(--nf-layout-blog-article-font-weight);
 			line-height: 1.8;
 
